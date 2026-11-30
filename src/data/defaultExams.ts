@@ -338,6 +338,137 @@ export const DEFAULT_EXAMS: Exam[] = [
         options: ['HDMI', 'VGA', 'DisplayPort', 'DVI'],
         correctIndex: 2,
         explanation: 'DisplayPort soporta mayores resoluciones, tasas de refresco y profundidad de color que HDMI estándar, y mediante MST (Multi-Stream Transport) permite conectar varios monitores en cadena (daisy chain) desde un solo puerto.'
+      },
+      // ─── HW UD4: PONTE A PRUEBA 1 (10 preguntas) ───
+      {
+        id: 'hw-ud4-t1-1',
+        category: 'hw-ud4-test1',
+        text: '¿Qué tipo de redundancia es común en los sistemas de alta disponibilidad para evitar fallos eléctricos?',
+        options: [
+          'SAN',
+          'Fuentes de alimentación redundantes',
+          'NAS',
+          'RAID 0'
+        ],
+        correctIndex: 1,
+        explanation: 'Las fuentes de alimentación redundantes (normalmente en configuración 1+1 o N+1 y conectadas a fases eléctricas o SAIs distintos) aseguran que, si una fuente falla o se corta una línea, el servidor siga funcionando sin interrupciones.'
+      },
+      {
+        id: 'hw-ud4-t1-2',
+        category: 'hw-ud4-test1',
+        text: '¿Qué ventaja aporta una SAN frente a un NAS en entornos de bases de datos críticas?',
+        options: [
+          'Proporciona almacenamiento de bloque de alto rendimiento y baja latencia',
+          'Funciona únicamente con discos ópticos',
+          'Siempre elimina la necesidad de redes',
+          'Solo permite almacenar archivos multimedia'
+        ],
+        correctIndex: 0,
+        explanation: 'Una SAN (Storage Area Network) expone volúmenes a nivel de bloque (Fibre Channel o iSCSI), ofreciendo un acceso directo, menor latencia y mayor rendimiento transaccional que un NAS (que opera a nivel de ficheros).'
+      },
+      {
+        id: 'hw-ud4-t1-3',
+        category: 'hw-ud4-test1',
+        text: '¿Qué tipo de mantenimiento se realiza para anticiparse a los problemas antes de que ocurran?',
+        options: [
+          'Mantenimiento correctivo',
+          'Mantenimiento preventivo',
+          'Mantenimiento reactivo',
+          'Mantenimiento predictivo'
+        ],
+        correctIndex: 1,
+        explanation: 'El mantenimiento preventivo consiste en tareas programadas (limpieza, revisión de ventiladores, comprobación de discos, actualización de firmware y parches) destinadas a evitar fallos antes de que se produzcan.'
+      },
+      {
+        id: 'hw-ud4-t1-4',
+        category: 'hw-ud4-test1',
+        text: '¿Qué herramienta de software permite realizar un seguimiento detallado de todos los dispositivos conectados a la red?',
+        options: [
+          'BIOS',
+          'Task Scheduler',
+          'RAID Manager',
+          'Lansweeper'
+        ],
+        correctIndex: 3,
+        explanation: 'Lansweeper es una solución profesional de descubrimiento e inventario de activos TI que escanea continuamente la red para registrar y monitorizar ordenadores, servidores, impresoras, switches y software instalado.'
+      },
+      {
+        id: 'hw-ud4-t1-5',
+        category: 'hw-ud4-test1',
+        text: '¿Qué elemento de seguridad, además de contraseñas robustas y control de acceso, es fundamental para proteger la información en un entorno empresarial, a diferencia de un entorno personal?',
+        options: [
+          'Sistemas de vigilancia',
+          'Software antimalware',
+          'Actualizaciones frecuentes',
+          'Cifrado de datos'
+        ],
+        correctIndex: 3,
+        explanation: 'En entornos empresariales, el cifrado de datos (tanto en reposo en discos/backups como en tránsito) es crítico para evitar fugas de información confidencial en caso de robo de equipos o accesos no autorizados.'
+      },
+      {
+        id: 'hw-ud4-t1-6',
+        category: 'hw-ud4-test1',
+        text: 'En un entorno empresarial, ¿qué característica de los servidores es crucial para garantizar la continuidad operativa ante fallos, a diferencia de un entorno personal donde esto es menos crítico?',
+        options: [
+          'Sistemas de refrigeración especializados',
+          'Redundancia de componentes',
+          'Alta capacidad de procesamiento',
+          'Conexiones concurrentes'
+        ],
+        correctIndex: 1,
+        explanation: 'La redundancia de componentes (doble fuente de alimentación, discos en RAID, múltiples tarjetas de red NIC en teaming y ventiladores hot-swap) permite que el servidor continúe operando si algún componente falla.'
+      },
+      {
+        id: 'hw-ud4-t1-7',
+        category: 'hw-ud4-test1',
+        text: '¿Qué herramienta de software permite el inventariado automático y desatendido de hardware?',
+        options: [
+          'GLPI',
+          'RAID Manager',
+          'BIOS',
+          'Task Scheduler'
+        ],
+        correctIndex: 0,
+        explanation: 'GLPI (Gestionnaire Libre de Parc Informatique), habitualmente combinado con agentes como FusionInventory o GLPI Agent, automatiza de forma desatendida el inventario de hardware, software y la gestión de incidencias.'
+      },
+      {
+        id: 'hw-ud4-t1-8',
+        category: 'hw-ud4-test1',
+        text: '¿Qué tecnología reduce tiempos de inactividad al permitir mover cargas entre servidores físicos?',
+        options: [
+          'Desfragmentación manual de un USB',
+          'Uso de un monitor externo',
+          'Impresión local',
+          'Virtualización con migración o alta disponibilidad'
+        ],
+        correctIndex: 3,
+        explanation: 'La virtualización con migración en vivo (Live Migration / vMotion) y clústeres de alta disponibilidad (HA) permite trasladar máquinas virtuales entre hosts físicos sin apagarlas, minimizando tiempos de caída por mantenimiento o averías.'
+      },
+      {
+        id: 'hw-ud4-t1-9',
+        category: 'hw-ud4-test1',
+        text: '¿Cuál es una de las funciones principales de los bastidores o "racks" en un CPD?',
+        options: [
+          'Control de acceso remoto',
+          'Organización física de los equipos',
+          'Implementación de políticas de seguridad',
+          'Proveer redundancia de datos'
+        ],
+        correctIndex: 1,
+        explanation: 'Los armarios rack estandarizados (habitualmente de 19 pulgadas) permiten alojar, apilar y organizar físicamente servidores, switches, paneles de parcheo y SAIs optimizando el espacio, el cableado y el flujo de aire en el CPD.'
+      },
+      {
+        id: 'hw-ud4-t1-10',
+        category: 'hw-ud4-test1',
+        text: '¿Qué es crucial para la seguridad lógica en la protección del software a nivel de aplicaciones?',
+        options: [
+          'Implementación de firewalls',
+          'Control de acceso físico',
+          'Sistemas de refrigeración',
+          'Cifrado de datos'
+        ],
+        correctIndex: 3,
+        explanation: 'En el ámbito de la seguridad lógica a nivel de aplicación, el cifrado de datos protege la información sensible manipulada, almacenada o transmitida por el software frente a lecturas no autorizadas.'
       }
     ]
   },

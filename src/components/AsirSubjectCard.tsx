@@ -71,13 +71,22 @@ const GBD_UNITS = [
   { num: 8, label: 'UD8. ¡Ponte a prueba!', desc: 'Unidad Didáctica 8 · Repaso con Active Recall', color: 'bg-teal-500/20' },
 ];
 
+const HW_UNITS = [
+  { num: 1, label: 'UD1. ¡Ponte a prueba!', desc: 'Unidad Didáctica 1 · Repaso con Active Recall', color: 'bg-emerald-500/20' },
+  { num: 2, label: 'UD2. ¡Ponte a prueba!', desc: 'Unidad Didáctica 2 · Repaso con Active Recall', color: 'bg-cyan-500/20' },
+  { num: 3, label: 'UD3. ¡Ponte a prueba!', desc: 'Unidad Didáctica 3 · Repaso con Active Recall', color: 'bg-blue-500/20' },
+  { num: 4, label: 'UD4. ¡Ponte a prueba!', desc: 'Unidad Didáctica 4 · Repaso con Active Recall', color: 'bg-indigo-500/20' },
+  { num: 5, label: 'UD5. ¡Ponte a prueba!', desc: 'Unidad Didáctica 5 · Repaso con Active Recall', color: 'bg-purple-500/20' },
+];
+
 export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
   exam,
   onStartExam,
 }) => {
-  // 'closed' | 'mode-select' | 'exam-submode' | 'gbd-nested' | 'gbd-ud456-nested' | 'gbd-smart-study' | 'gbd-ud7-nested' | 'gbd-ud8-nested' | 'iaw-smart-study' | 'iaw-ud6-nested'
-  const [modalStep, setModalStep] = useState<'closed' | 'mode-select' | 'exam-submode' | 'gbd-nested' | 'gbd-ud456-nested' | 'gbd-smart-study' | 'gbd-ud7-nested' | 'gbd-ud8-nested' | 'iaw-smart-study' | 'iaw-ud6-nested'>('closed');
+  // 'closed' | 'mode-select' | 'exam-submode' | 'gbd-nested' | 'gbd-ud456-nested' | 'gbd-smart-study' | 'gbd-ud7-nested' | 'gbd-ud8-nested' | 'hw-smart-study' | 'hw-ud4-nested' | 'iaw-smart-study' | 'iaw-ud6-nested'
+  const [modalStep, setModalStep] = useState<'closed' | 'mode-select' | 'exam-submode' | 'gbd-nested' | 'gbd-ud456-nested' | 'gbd-smart-study' | 'gbd-ud7-nested' | 'gbd-ud8-nested' | 'hw-smart-study' | 'hw-ud4-nested' | 'iaw-smart-study' | 'iaw-ud6-nested'>('closed');
 
+  const isHardware = exam.id === 'asir-hardware';
   const isBasesDatos = exam.id === 'asir-bases-datos';
   const isAppWeb = exam.id === 'asir-aplicaciones-web';
 
@@ -274,6 +283,42 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
     onStartExam(subExam, 'smart_study');
   };
 
+  const handleHwSmartStudySelect = (udNumber: number) => {
+    sound.playClick();
+    setModalStep('closed');
+
+    const categoryKey = `hw-ud${udNumber}`;
+    const filtered = exam.questions.filter((q) => q.category === categoryKey);
+
+    const subExam: Exam = {
+      ...exam,
+      id: `${exam.id}-smart-ud${udNumber}`,
+      title: `${exam.title.split(' - ')[1] ?? exam.title} · UD${udNumber}. ¡Ponte a prueba!`,
+      questions: filtered.length > 0 ? filtered : exam.questions,
+      timeLimitMinutes: 0,
+    };
+
+    onStartExam(subExam, 'smart_study');
+  };
+
+  const handleHwUd4TestSelect = (testNum: 1 | 2 | 3) => {
+    sound.playClick();
+    setModalStep('closed');
+
+    const categoryKey = `hw-ud4-test${testNum}`;
+    const filtered = exam.questions.filter((q) => q.category === categoryKey);
+
+    const subExam: Exam = {
+      ...exam,
+      id: `${exam.id}-smart-ud4-t${testNum}`,
+      title: `${exam.title.split(' - ')[1] ?? exam.title} · UD4 - Ponte a prueba ${testNum}`,
+      questions: filtered.length > 0 ? filtered : exam.questions,
+      timeLimitMinutes: 0,
+    };
+
+    onStartExam(subExam, 'smart_study');
+  };
+
   const handleIawSmartStudySelect = (udNumber: number) => {
     sound.playClick();
     setModalStep('closed');
@@ -389,11 +434,13 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
                 <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
               </button>
 
-              {/* Ponte a prueba → abre selector de UDs en GBD o IAW, o inicia directamente */}
+              {/* Ponte a prueba → abre selector de UDs en Hardware, GBD o IAW, o inicia directamente */}
               <button
                 onClick={() => {
                   sound.playClick();
-                  if (isBasesDatos) {
+                  if (isHardware) {
+                    setModalStep('hw-smart-study');
+                  } else if (isBasesDatos) {
                     setModalStep('gbd-smart-study');
                   } else if (isAppWeb) {
                     setModalStep('iaw-smart-study');
@@ -904,6 +951,155 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
                   <div>
                     <h4 className="font-bold text-sm sm:text-base">Ponte a prueba 3</h4>
                     <p className="text-xs opacity-80">10 preguntas · Copias diferenciales, desastres y autenticación</p>
+                  </div>
+                </div>
+                <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── MODAL PASO (Específico para Fundamentos de hardware): UD1 a UD5 en Ponte a prueba ── */}
+      {modalStep === 'hw-smart-study' && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-lg max-h-[90vh] flex flex-col bg-[#071355] border-2 border-[#c8f53c]/40 rounded-3xl p-6 sm:p-8 shadow-2xl relative animate-fadeIn text-slate-100">
+            {/* Botón cerrar */}
+            <button
+              onClick={closeModal}
+              className="absolute top-5 right-5 p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {/* Cabecera */}
+            <div className="mb-4 flex-shrink-0">
+              <button
+                onClick={() => { sound.playClick(); setModalStep('mode-select'); }}
+                className="text-xs text-[#c8f53c] hover:underline mb-2 flex items-center gap-1 opacity-80 hover:opacity-100"
+              >
+                ← Volver
+              </button>
+              <span className="text-xs font-black uppercase tracking-wider text-[#c8f53c]">{code}</span>
+              <h3 className="text-2xl font-black text-white leading-tight mt-1">{name}</h3>
+              <p className="text-sm font-bold text-[#c8f53c] mt-1">
+                Ponte a prueba
+              </p>
+              <p className="text-xs text-slate-300 mt-1">
+                Selecciona la unidad didáctica que deseas repasar:
+              </p>
+            </div>
+
+            {/* Opciones UD1 a UD5 con scroll */}
+            <div className="space-y-2.5 overflow-y-auto max-h-[55vh] pr-1.5">
+              {HW_UNITS.map((u) => (
+                <button
+                  key={u.num}
+                  onClick={() => {
+                    if (u.num === 4) {
+                      sound.playClick();
+                      setModalStep('hw-ud4-nested');
+                    } else {
+                      handleHwSmartStudySelect(u.num);
+                    }
+                  }}
+                  className="w-full p-3.5 rounded-2xl bg-white/10 hover:bg-[#c8f53c] text-white hover:text-[#001779] border border-white/10 hover:border-transparent transition-all duration-200 flex items-center justify-between group"
+                >
+                  <div className="flex items-center gap-3.5 text-left">
+                    <div className={`p-2.5 rounded-xl ${u.color} group-hover:bg-[#001779]/20 text-[#c8f53c] group-hover:text-[#001779] transition-colors`}>
+                      <Brain className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-sm sm:text-base">{u.label}</h4>
+                      <p className="text-xs opacity-80">{u.desc}</p>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── MODAL PASO (Específico para Fundamentos de hardware UD4): Ponte a prueba 1, 2 y 3 ── */}
+      {modalStep === 'hw-ud4-nested' && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-lg bg-[#071355] border-2 border-[#c8f53c]/40 rounded-3xl p-6 sm:p-8 shadow-2xl relative animate-fadeIn text-slate-100">
+            {/* Botón cerrar */}
+            <button
+              onClick={closeModal}
+              className="absolute top-5 right-5 p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {/* Cabecera */}
+            <div className="mb-6">
+              <button
+                onClick={() => { sound.playClick(); setModalStep('hw-smart-study'); }}
+                className="text-xs text-[#c8f53c] hover:underline mb-2 flex items-center gap-1 opacity-80 hover:opacity-100"
+              >
+                ← Volver
+              </button>
+              <span className="text-xs font-black uppercase tracking-wider text-[#c8f53c]">{code}</span>
+              <h3 className="text-2xl font-black text-white leading-tight mt-1">{name}</h3>
+              <p className="text-sm font-bold text-[#c8f53c] mt-1">
+                UD4. ¡Ponte a prueba!
+              </p>
+              <p className="text-xs text-slate-300 mt-1">
+                Selecciona cuál de las tres pruebas deseas realizar:
+              </p>
+            </div>
+
+            {/* Opciones: Ponte a prueba 1, 2 y 3 */}
+            <div className="space-y-3">
+              {/* Ponte a prueba 1 */}
+              <button
+                onClick={() => handleHwUd4TestSelect(1)}
+                className="w-full p-4 rounded-2xl bg-white/10 hover:bg-[#c8f53c] text-white hover:text-[#001779] border border-white/10 hover:border-transparent transition-all duration-200 flex items-center justify-between group"
+              >
+                <div className="flex items-center gap-3.5 text-left">
+                  <div className="p-3 rounded-xl bg-blue-500/20 group-hover:bg-[#001779]/20 text-[#c8f53c] group-hover:text-[#001779] transition-colors">
+                    <Brain className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-sm sm:text-base">Ponte a prueba 1</h4>
+                    <p className="text-xs opacity-80">10 preguntas · Redundancia, SAN/NAS, mantenimiento y seguridad</p>
+                  </div>
+                </div>
+                <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+              </button>
+
+              {/* Ponte a prueba 2 */}
+              <button
+                onClick={() => handleHwUd4TestSelect(2)}
+                className="w-full p-4 rounded-2xl bg-white/10 hover:bg-[#c8f53c] text-white hover:text-[#001779] border border-white/10 hover:border-transparent transition-all duration-200 flex items-center justify-between group"
+              >
+                <div className="flex items-center gap-3.5 text-left">
+                  <div className="p-3 rounded-xl bg-cyan-500/20 group-hover:bg-[#001779]/20 text-[#c8f53c] group-hover:text-[#001779] transition-colors">
+                    <Brain className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-sm sm:text-base">Ponte a prueba 2</h4>
+                    <p className="text-xs opacity-80">Bloque 2 · Repaso con Active Recall</p>
+                  </div>
+                </div>
+                <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+              </button>
+
+              {/* Ponte a prueba 3 */}
+              <button
+                onClick={() => handleHwUd4TestSelect(3)}
+                className="w-full p-4 rounded-2xl bg-white/10 hover:bg-[#c8f53c] text-white hover:text-[#001779] border border-white/10 hover:border-transparent transition-all duration-200 flex items-center justify-between group"
+              >
+                <div className="flex items-center gap-3.5 text-left">
+                  <div className="p-3 rounded-xl bg-purple-500/20 group-hover:bg-[#001779]/20 text-[#c8f53c] group-hover:text-[#001779] transition-colors">
+                    <Brain className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-sm sm:text-base">Ponte a prueba 3</h4>
+                    <p className="text-xs opacity-80">Bloque 3 · Repaso con Active Recall</p>
                   </div>
                 </div>
                 <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />

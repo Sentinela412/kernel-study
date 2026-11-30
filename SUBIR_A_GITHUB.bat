@@ -4,7 +4,7 @@ echo ============================================================
 echo           Subiendo Kernel Study a tu GitHub
 echo ============================================================
 echo.
-cd /d "%~dp0"
+cd /d "c:\Users\Usuario\Desktop\Aplicacion Web Examen Tipo Test"
 echo [1/2] Entrando a la carpeta del proyecto...
 echo [2/2] Enviando archivos a https://github.com/Sentinela412/kernel-study.git ...
 echo.
