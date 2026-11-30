@@ -469,6 +469,268 @@ export const DEFAULT_EXAMS: Exam[] = [
         ],
         correctIndex: 3,
         explanation: 'En el ámbito de la seguridad lógica a nivel de aplicación, el cifrado de datos protege la información sensible manipulada, almacenada o transmitida por el software frente a lecturas no autorizadas.'
+      },
+      // ─── HW UD4: PONTE A PRUEBA 2 (10 preguntas) ───
+      {
+        id: 'hw-ud4-t2-1',
+        category: 'hw-ud4-test2',
+        text: '¿Qué factor ambiental debe controlarse para evitar condensación o electricidad estática en un CPD?',
+        options: [
+          'La humedad relativa',
+          'El tipo de navegador instalado',
+          'La longitud de los nombres de archivo',
+          'El nombre del dominio Windows'
+        ],
+        correctIndex: 0,
+        explanation: 'Un nivel excesivo de humedad relativa provoca condensación sobre los circuitos, mientras que una humedad demasiado baja favorece las descargas electrostáticas (ESD), dañinas para los componentes electrónicos.'
+      },
+      {
+        id: 'hw-ud4-t2-2',
+        category: 'hw-ud4-test2',
+        text: '¿Qué tipo de redundancia en un CPD asegura que los datos sean escritos y accesibles en múltiples discos simultáneamente?',
+        options: [
+          'SAN',
+          'NAS',
+          'RAID 1',
+          'RAID 0'
+        ],
+        correctIndex: 2,
+        explanation: 'RAID 1 (mirroring o espejo) escribe exactamente los mismos datos de forma simultánea en dos o más discos, garantizando la disponibilidad inmediata si una unidad falla.'
+      },
+      {
+        id: 'hw-ud4-t2-3',
+        category: 'hw-ud4-test2',
+        text: '¿Qué relación existe entre refrigeración eficiente y eficiencia energética del CPD?',
+        options: [
+          'Impide usar sistemas de monitorización',
+          'La refrigeración eficiente aumenta siempre el calor residual',
+          'No afecta al consumo del CPD',
+          'Una refrigeración bien diseñada evita sobrecalentamientos y reduce consumo innecesario'
+        ],
+        correctIndex: 3,
+        explanation: 'Separar pasillos fríos y calientes, usar contención y ajustar flujos de aire evita recirculaciones térmicas, mejorando el PUE (Power Usage Effectiveness) y reduciendo el gasto eléctrico de los equipos de climatización.'
+      },
+      {
+        id: 'hw-ud4-t2-4',
+        category: 'hw-ud4-test2',
+        text: 'En la gestión de cableado en un CPD, ¿qué tipo de canaletas se utilizan idealmente para manejar grandes volúmenes de cables en instalaciones empresariales?',
+        options: [
+          'Canaletas metálicas',
+          'Canaletas de fibra óptica',
+          'Acanaladas',
+          'Decorativas'
+        ],
+        correctIndex: 2,
+        explanation: 'Las canaletas acanaladas (ranuradas) permiten organizar grandes mazos de cables y facilitar salidas laterales ordenadas hacia los distintos racks, switches y paneles de parcheo.'
+      },
+      {
+        id: 'hw-ud4-t2-5',
+        category: 'hw-ud4-test2',
+        text: '¿Qué medida de seguridad física es crucial para evitar accesos no autorizados a los servidores?',
+        options: [
+          'Cerraduras físicas',
+          'Contraseñas robustas',
+          'Cifrado de datos',
+          'Firewalls'
+        ],
+        correctIndex: 0,
+        explanation: 'Las cerraduras físicas en puertas del CPD y en los propios armarios rack (junto con controles biométricos o tarjetas RFID) impiden el acceso presencial no autorizado al hardware.'
+      },
+      {
+        id: 'hw-ud4-t2-6',
+        category: 'hw-ud4-test2',
+        text: '¿Qué ventaja aporta el mantenimiento predictivo frente al preventivo tradicional?',
+        options: [
+          'Usa datos y tendencias para anticipar fallos y actuar cuando hay indicios de degradación',
+          'Se aplica solo después de una avería',
+          'Consiste en ignorar los históricos',
+          'No requiere monitorización'
+        ],
+        correctIndex: 0,
+        explanation: 'El mantenimiento predictivo analiza métricas en tiempo real (como valores SMART, temperaturas, vibraciones o consumos) para detectar degradación temprana e intervenir justo antes de que se produzca el fallo.'
+      },
+      {
+        id: 'hw-ud4-t2-7',
+        category: 'hw-ud4-test2',
+        text: 'Considerando la evolución del hardware en CPDs, ¿qué tecnología ha impactado profundamente el diseño de los dispositivos físicos, aunque su concepto sea principalmente de software?',
+        options: [
+          'IA',
+          'Virtualización',
+          'Miniaturización',
+          'NVMe'
+        ],
+        correctIndex: 1,
+        explanation: 'La virtualización impulsó servidores físicos con gran densidad de núcleos, abundante memoria RAM, múltiples NICs y soporte hardware específico (Intel VT-x / AMD-V) para consolidar decenas de máquinas virtuales en un único chasis.'
+      },
+      {
+        id: 'hw-ud4-t2-8',
+        category: 'hw-ud4-test2',
+        text: '¿Qué tipo de arquitectura de sistemas permite la ejecución de aplicaciones específicas para tareas diarias?',
+        options: [
+          'Grandes ordenadores',
+          'Ordenadores personales',
+          'Sistemas departamentales',
+          'Mainframes'
+        ],
+        correctIndex: 1,
+        explanation: 'Los ordenadores personales (PCs o estaciones de trabajo) están orientados a un único usuario final para ejecutar aplicaciones ofimáticas, navegación o herramientas específicas de uso diario.'
+      },
+      {
+        id: 'hw-ud4-t2-9',
+        category: 'hw-ud4-test2',
+        text: '¿Qué tecnología de almacenamiento ofrece un rendimiento superior a las soluciones basadas en software, al dedicar recursos específicos a la gestión del almacenamiento, aliviando la carga de la CPU?',
+        options: [
+          'RAID por hardware',
+          'NAS',
+          'SAN',
+          'RAID por software'
+        ],
+        correctIndex: 0,
+        explanation: 'Las controladoras RAID por hardware incorporan su propio procesador y memoria caché dedicada (a menudo con batería BBU), liberando a la CPU principal del cálculo de paridad y gestión de los discos.'
+      },
+      {
+        id: 'hw-ud4-t2-10',
+        category: 'hw-ud4-test2',
+        text: 'En un CPD, ¿por qué se separan habitualmente zonas de cableado, energía y refrigeración?',
+        options: [
+          'Para impedir cualquier ampliación futura',
+          'Para sustituir los sistemas de inventario',
+          'Para evitar la documentación técnica',
+          'Para mejorar la organización, reducir riesgos y facilitar mantenimiento y continuidad del servicio'
+        ],
+        correctIndex: 3,
+        explanation: 'Separar físicamente el cableado de datos, las acometidas eléctricas y los conductos de climatización evita interferencias electromagnéticas, reduce riesgos de accidentes y facilita las labores de mantenimiento sin interrumpir el servicio.'
+      },
+      // ─── HW UD4: PONTE A PRUEBA 3 (10 preguntas) ───
+      {
+        id: 'hw-ud4-t3-1',
+        category: 'hw-ud4-test3',
+        text: '¿Qué herramienta de software permite la gestión de incidencias y cambios en un CPD?',
+        options: [
+          'GLPI',
+          'BIOS',
+          'RAID Manager',
+          'Task Scheduler'
+        ],
+        correctIndex: 0,
+        explanation: 'GLPI es una plataforma ITSM completa que, además de gestionar el inventario de activos, incluye un sistema de ticketing para incidencias, solicitudes, problemas y control de cambios en el CPD.'
+      },
+      {
+        id: 'hw-ud4-t3-2',
+        category: 'hw-ud4-test3',
+        text: '¿Qué es crucial para la seguridad lógica en la protección del software a nivel de sistema operativo?',
+        options: [
+          'Uso de contraseñas robustas',
+          'Sistemas de refrigeración',
+          'Implementación de firewalls',
+          'Control de acceso físico'
+        ],
+        correctIndex: 0,
+        explanation: 'El uso de contraseñas robustas (junto con políticas de autenticación y permisos de usuario) es esencial en la seguridad lógica del sistema operativo para impedir accesos no autorizados a cuentas administrativas y servicios.'
+      },
+      {
+        id: 'hw-ud4-t3-3',
+        category: 'hw-ud4-test3',
+        text: '¿Qué es esencial para mantener un entorno físico adecuado en un CPD?',
+        options: [
+          'Uso de contraseñas robustas',
+          'Implementación de firewalls',
+          'Sistemas de refrigeración eficientes',
+          'Cifrado de datos'
+        ],
+        correctIndex: 2,
+        explanation: 'Los sistemas de refrigeración eficientes mantienen la temperatura y humedad dentro de los rangos recomendados, evitando el throttling térmico y el deterioro prematuro de servidores y baterías.'
+      },
+      {
+        id: 'hw-ud4-t3-4',
+        category: 'hw-ud4-test3',
+        text: '¿Qué arquitectura conviene para una aplicación empresarial con transacciones críticas y alta disponibilidad?',
+        options: [
+          'Un único PC sin copias de seguridad',
+          'Una solución redundante con servidores, almacenamiento y comunicaciones tolerantes a fallos',
+          'Un almacenamiento externo sin monitorización',
+          'Un sistema sin control de acceso'
+        ],
+        correctIndex: 1,
+        explanation: 'Para cargas críticas es imprescindible eliminar puntos únicos de fallo (SPOF) mediante clústeres de servidores redundantes, almacenamiento en RAID/SAN replicado y enlaces de red redundantes.'
+      },
+      {
+        id: 'hw-ud4-t3-5',
+        category: 'hw-ud4-test3',
+        text: '¿Qué estrategia de alta disponibilidad protege frente al fallo de una fuente de alimentación?',
+        options: [
+          'Eliminar el registro de incidencias',
+          'Desactivar las alertas del sistema',
+          'Fuentes de alimentación redundantes conectadas a líneas o SAIs adecuados',
+          'Una sola toma eléctrica sin monitorización'
+        ],
+        correctIndex: 2,
+        explanation: 'Conectar cada fuente redundante del servidor a una PDU, línea eléctrica y SAI independiente garantiza la continuidad operativa tanto si falla una fuente como si cae una rama eléctrica.'
+      },
+      {
+        id: 'hw-ud4-t3-6',
+        category: 'hw-ud4-test3',
+        text: '¿Qué tipo de arquitectura de sistemas proporciona recursos y capacidades superiores a los ordenadores personales?',
+        options: [
+          'Grandes ordenadores',
+          'Sistemas departamentales',
+          'Ordenadores personales',
+          'NAS'
+        ],
+        correctIndex: 1,
+        explanation: 'Los sistemas departamentales (servidores de gama media o departamentales) ofrecen mayor capacidad de cómputo, memoria, almacenamiento y gestión multiusuario que los ordenadores personales, situándose por debajo de los grandes mainframes.'
+      },
+      {
+        id: 'hw-ud4-t3-7',
+        category: 'hw-ud4-test3',
+        text: '¿Qué función cumple un inventario de hardware actualizado en un CPD?',
+        options: [
+          'Eliminar la necesidad de seguridad física',
+          'Facilitar mantenimiento, trazabilidad, planificación de sustituciones y gestión de activos',
+          'Reducir la temperatura de la sala por sí solo',
+          'Aumentar automáticamente la velocidad de CPU'
+        ],
+        correctIndex: 1,
+        explanation: 'Un inventario actualizado permite conocer exactamente qué equipos existen, dónde están ubicados, su estado de garantía o ciclo de vida, facilitando la resolución de averías, auditorías y renovaciones.'
+      },
+      {
+        id: 'hw-ud4-t3-8',
+        category: 'hw-ud4-test3',
+        text: '¿Qué herramienta de software es útil para la gestión de activos informáticos en un CPD?',
+        options: [
+          'Task Scheduler',
+          'RAID Manager',
+          'BIOS',
+          'OCS Inventory NG'
+        ],
+        correctIndex: 3,
+        explanation: 'OCS Inventory NG recopila automáticamente mediante agentes la información de hardware y software de los equipos de la red y permite integrarse con soluciones como GLPI para la gestión completa de activos.'
+      },
+      {
+        id: 'hw-ud4-t3-9',
+        category: 'hw-ud4-test3',
+        text: '¿Qué tipo de arquitectura de sistemas es conocida por su capacidad para realizar procesamientos masivos y alta confiabilidad?',
+        options: [
+          'NAS',
+          'Ordenadores personales',
+          'Grandes ordenadores (mainframes)',
+          'Sistemas departamentales'
+        ],
+        correctIndex: 2,
+        explanation: 'Los grandes ordenadores o mainframes están diseñados para procesar volúmenes masivos de transacciones simultáneas con altísima fiabilidad, disponibilidad y capacidad de E/S en entornos bancarios, aeronáuticos o gubernamentales.'
+      },
+      {
+        id: 'hw-ud4-t3-10',
+        category: 'hw-ud4-test3',
+        text: '¿Qué debe documentarse al instalar nuevo hardware en un CPD?',
+        options: [
+          'Solo el color del rack',
+          'Únicamente el nombre del fabricante',
+          'Ubicación, número de serie, conexiones, configuración, responsable y fecha de alta',
+          'Nada, si el equipo funciona'
+        ],
+        correctIndex: 2,
+        explanation: 'Documentar la ubicación exacta (rack y unidad U), número de serie, etiquetado de cables/puertos, configuración de red/sistema, responsable y fecha de alta es clave para mantener la trazabilidad y operar el CPD con seguridad.'
       }
     ]
   },

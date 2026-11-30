@@ -1082,7 +1082,7 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
                   </div>
                   <div>
                     <h4 className="font-bold text-sm sm:text-base">Ponte a prueba 2</h4>
-                    <p className="text-xs opacity-80">Bloque 2 · Repaso con Active Recall</p>
+                    <p className="text-xs opacity-80">10 preguntas · CPD, climatización, RAID, cableado y predictivo</p>
                   </div>
                 </div>
                 <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
@@ -1099,7 +1099,7 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
                   </div>
                   <div>
                     <h4 className="font-bold text-sm sm:text-base">Ponte a prueba 3</h4>
-                    <p className="text-xs opacity-80">Bloque 3 · Repaso con Active Recall</p>
+                    <p className="text-xs opacity-80">10 preguntas · Arquitecturas, inventario, OCS, GLPI y alta disponibilidad</p>
                   </div>
                 </div>
                 <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
