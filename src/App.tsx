@@ -1,8 +1,11 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Exam, ExamResult, StudyMode, UserStats, AppSettings } from './types';
+import { AuthUser, Exam, ExamResult, StudyMode, UserStats, AppSettings } from './types';
 import { storage } from './services/storage';
+import { authService } from './services/auth';
 import { sound } from './utils/audio';
 import { Navbar, NavTab } from './components/Navbar';
+import { AuthScreen } from './components/AuthScreen';
+import { SecurityModal } from './components/SecurityModal';
 import { HeroSection } from './components/HeroSection';
 import { ExamCard } from './components/ExamCard';
 import { AsirSubjectCard } from './components/AsirSubjectCard';
@@ -21,10 +24,17 @@ import {
   Share2, 
   Plus, 
   Globe, 
-  CheckCircle2 
+  CheckCircle2,
+  ShieldCheck
 } from 'lucide-react';
 
 export const App: React.FC = () => {
+  // Authentication State
+  const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [authStatusCode, setAuthStatusCode] = useState<string | undefined>(undefined);
+  const [authInitialWarning, setAuthInitialWarning] = useState<string | undefined>(undefined);
+
   // Application State
   const [exams, setExams] = useState<Exam[]>(() => storage.getExams());
   const [stats, setStats] = useState<UserStats>(() => storage.getUserStats());
@@ -39,18 +49,43 @@ export const App: React.FC = () => {
   // Modals
   const [isCreatorOpen, setIsCreatorOpen] = useState(false);
   const [isDeployGuideOpen, setIsDeployGuideOpen] = useState(false);
+  const [isSecurityOpen, setIsSecurityOpen] = useState(false);
 
   // Search & Filtering
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
+
+  // Verify existing HttpOnly cookie session on startup
+  useEffect(() => {
+    let active = true;
+    authService.checkSession().then((res) => {
+      if (!active) return;
+      if (res.authenticated && res.user) {
+        storage.setActiveUser(res.user.id);
+        setCurrentUser(res.user);
+        setExams(storage.getExams());
+        setStats(storage.getUserStats());
+      } else {
+        setAuthStatusCode(res.code);
+        if (res.code === 'AUTH_SERVER_UNREACHABLE') {
+          setAuthInitialWarning(res.error);
+        }
+      }
+      setAuthLoading(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Sync sound settings
   useEffect(() => {
     sound.setEnabled(settings.soundEnabled);
   }, [settings.soundEnabled]);
 
-  // Check for shared exam in URL on startup
+  // Check for shared exam in URL once authenticated
   useEffect(() => {
+    if (!currentUser) return;
     const sharedExam = storage.decodeExamFromUrl();
     if (sharedExam) {
       storage.saveExam(sharedExam);
@@ -61,7 +96,7 @@ export const App: React.FC = () => {
       setActiveExam(sharedExam);
       setStudyMode('exam');
     }
-  }, []);
+  }, [currentUser]);
 
   // Compute Categories
   const categories = useMemo(() => {
@@ -146,6 +181,56 @@ export const App: React.FC = () => {
     setCurrentTab('explore');
   };
 
+  const handleAuthenticated = (user: AuthUser) => {
+    storage.setActiveUser(user.id);
+    setCurrentUser(user);
+    setExams(storage.getExams());
+    setStats(storage.getUserStats());
+    setActiveExam(null);
+    setExamResult(null);
+    setCurrentTab('explore');
+  };
+
+  const handleLogout = async () => {
+    await authService.logout();
+    storage.setActiveUser(null);
+    setCurrentUser(null);
+    setActiveExam(null);
+    setExamResult(null);
+    setIsSecurityOpen(false);
+    setIsCreatorOpen(false);
+    setIsDeployGuideOpen(false);
+  };
+
+  const handleLogoutAll = async () => {
+    await authService.logoutAll();
+    storage.setActiveUser(null);
+    setCurrentUser(null);
+    setActiveExam(null);
+    setExamResult(null);
+    setIsSecurityOpen(false);
+  };
+
+  // 0. AUTHENTICATION GATE
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-[#090814] text-slate-200 flex flex-col items-center justify-center gap-3">
+        <ShieldCheck className="w-10 h-10 text-purple-400 animate-pulse" />
+        <p className="text-sm font-medium text-slate-300">Verificando sesión segura...</p>
+      </div>
+    );
+  }
+
+  if (!currentUser) {
+    return (
+      <AuthScreen
+        onAuthenticated={handleAuthenticated}
+        dbStatusCode={authStatusCode}
+        initialWarning={authInitialWarning}
+      />
+    );
+  }
+
   // 1. ACTIVE FLOW: EXAM RUNNER (SIMULACRO O ESTUDIO INTELIGENTE)
   if (activeExam && !examResult && studyMode !== 'flashcards') {
     return (
@@ -208,6 +293,9 @@ export const App: React.FC = () => {
         soundEnabled={settings.soundEnabled}
         onToggleSound={handleToggleSound}
         onOpenDeployGuide={() => setIsDeployGuideOpen(true)}
+        currentUser={currentUser}
+        onOpenSecurity={() => setIsSecurityOpen(true)}
+        onLogout={handleLogout}
       />
 
       {/* Main Content Area */}
@@ -385,6 +473,15 @@ export const App: React.FC = () => {
       {isDeployGuideOpen && (
         <DeployGuideModal
           onClose={() => setIsDeployGuideOpen(false)}
+        />
+      )}
+
+      {/* Account & Security Modal */}
+      {isSecurityOpen && currentUser && (
+        <SecurityModal
+          user={currentUser}
+          onClose={() => setIsSecurityOpen(false)}
+          onLogoutAll={handleLogoutAll}
         />
       )}
     </div>

@@ -7,11 +7,25 @@ const STORAGE_KEYS = {
   SETTINGS: 'thea_app_settings_v1',
 };
 
+let activeUserId: string | null = null;
+
+function getExamsKey(): string {
+  return activeUserId ? `${STORAGE_KEYS.CUSTOM_EXAMS}_${activeUserId}` : STORAGE_KEYS.CUSTOM_EXAMS;
+}
+
+function getStatsKey(): string {
+  return activeUserId ? `${STORAGE_KEYS.USER_STATS}_${activeUserId}` : STORAGE_KEYS.USER_STATS;
+}
+
 export const storage = {
+  setActiveUser(userId: string | null): void {
+    activeUserId = userId;
+  },
+
   // --- EXAMS ---
   getExams(): Exam[] {
     try {
-      const stored = localStorage.getItem(STORAGE_KEYS.CUSTOM_EXAMS);
+      const stored = localStorage.getItem(getExamsKey());
       const customExams: Exam[] = stored ? JSON.parse(stored) : [];
       // Only keep user-created custom exams, ensuring the 4 ASIR modules are always primary
       const validCustom = customExams.filter(e => e.id.startsWith('custom-') || e.id.startsWith('shared-'));
@@ -29,7 +43,7 @@ export const storage = {
 
   saveExam(exam: Exam): void {
     try {
-      const stored = localStorage.getItem(STORAGE_KEYS.CUSTOM_EXAMS);
+      const stored = localStorage.getItem(getExamsKey());
       const customExams: Exam[] = stored ? JSON.parse(stored) : [];
       const index = customExams.findIndex(e => e.id === exam.id);
       if (index >= 0) {
@@ -37,7 +51,7 @@ export const storage = {
       } else {
         customExams.unshift(exam);
       }
-      localStorage.setItem(STORAGE_KEYS.CUSTOM_EXAMS, JSON.stringify(customExams));
+      localStorage.setItem(getExamsKey(), JSON.stringify(customExams));
     } catch (e) {
       console.error('Error saving exam', e);
     }
@@ -45,11 +59,11 @@ export const storage = {
 
   deleteExam(id: string): void {
     try {
-      const stored = localStorage.getItem(STORAGE_KEYS.CUSTOM_EXAMS);
+      const stored = localStorage.getItem(getExamsKey());
       if (!stored) return;
       const customExams: Exam[] = JSON.parse(stored);
       const filtered = customExams.filter(e => e.id !== id);
-      localStorage.setItem(STORAGE_KEYS.CUSTOM_EXAMS, JSON.stringify(filtered));
+      localStorage.setItem(getExamsKey(), JSON.stringify(filtered));
     } catch (e) {
       console.error('Error deleting exam', e);
     }
@@ -58,7 +72,7 @@ export const storage = {
   // --- STATS & HISTORY ---
   getUserStats(): UserStats {
     try {
-      const stored = localStorage.getItem(STORAGE_KEYS.USER_STATS);
+      const stored = localStorage.getItem(getStatsKey());
       if (stored) {
         return JSON.parse(stored);
       }
@@ -101,7 +115,7 @@ export const storage = {
         }
       });
 
-      localStorage.setItem(STORAGE_KEYS.USER_STATS, JSON.stringify(stats));
+      localStorage.setItem(getStatsKey(), JSON.stringify(stats));
     } catch (e) {
       console.error('Error saving exam result', e);
     }
@@ -110,7 +124,7 @@ export const storage = {
   clearWrongQuestions(): void {
     const stats = this.getUserStats();
     stats.savedWrongQuestions = {};
-    localStorage.setItem(STORAGE_KEYS.USER_STATS, JSON.stringify(stats));
+    localStorage.setItem(getStatsKey(), JSON.stringify(stats));
   },
 
   // --- SETTINGS ---

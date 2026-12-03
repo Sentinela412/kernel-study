@@ -27,3 +27,10 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Local SQLite database
+server/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*

@@ -53,3 +53,27 @@ export interface AppSettings {
   theme: 'dark' | 'light';
   geminiApiKey?: string;
 }
+
+export interface AuthUser {
+  id: string;
+  username: string;
+  email: string;
+  role: string;
+  createdAt: string;
+  lastLoginAt: string | null;
+}
+
+export interface SecurityAuditEvent {
+  id: number;
+  event_type: string;
+  ip_address: string | null;
+  details: string | null;
+  created_at: string;
+}
+
+export interface SecurityStatus {
+  activeSessions: number;
+  lastLoginAt: string | null;
+  dbMode: string;
+  recentEvents: SecurityAuditEvent[];
+}

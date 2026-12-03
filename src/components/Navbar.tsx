@@ -8,9 +8,12 @@ import {
   VolumeX, 
   Globe, 
   PlusCircle, 
-  BookOpen
+  BookOpen,
+  LogOut,
+  ShieldCheck
 } from 'lucide-react';
 import { sound } from '../utils/audio';
+import { AuthUser } from '../types';
 
 export type NavTab = 'explore' | 'creator' | 'stats' | 'wrong_review';
 
@@ -21,6 +24,9 @@ interface NavbarProps {
   soundEnabled: boolean;
   onToggleSound: () => void;
   onOpenDeployGuide: () => void;
+  currentUser?: AuthUser | null;
+  onOpenSecurity?: () => void;
+  onLogout?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -30,6 +36,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   soundEnabled,
   onToggleSound,
   onOpenDeployGuide,
+  currentUser,
+  onOpenSecurity,
+  onLogout,
 }) => {
   return (
     <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-[#090814]/85 border-b border-purple-900/30">
@@ -109,12 +118,33 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Hosting & Google SEO Guide Button */}
           <button
             onClick={() => { sound.playClick(); onOpenDeployGuide(); }}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 transition-all hover:scale-105"
+            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 transition-all hover:scale-105"
           >
             <Globe className="w-4 h-4 text-emerald-400" />
-            <span className="hidden sm:inline">Aparecer en Google Gratis</span>
-            <span className="sm:hidden">Publicar</span>
+            <span className="hidden lg:inline">Aparecer en Google Gratis</span>
+            <span className="lg:hidden">Publicar</span>
           </button>
+
+          {/* User Account Badge & Logout */}
+          {currentUser && (
+            <div className="flex items-center gap-1.5">
+              <button
+                onClick={() => { sound.playClick(); onOpenSecurity?.(); }}
+                title="Cuenta y seguridad"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 transition-colors"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="max-w-[90px] sm:max-w-[140px] truncate">{currentUser.username}</span>
+              </button>
+              <button
+                onClick={() => { sound.playClick(); onLogout?.(); }}
+                title="Cerrar sesión"
+                className="p-2 rounded-xl text-slate-300 hover:text-rose-300 hover:bg-rose-500/10 border border-white/10 hover:border-rose-500/30 transition-colors"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
+          )}
 
           {/* Quick Create CTA for Mobile */}
           <button
