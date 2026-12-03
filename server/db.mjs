@@ -5,8 +5,9 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
-const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+const RAW_SUPABASE_URL = (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
+const SUPABASE_URL = RAW_SUPABASE_URL.replace(/\/rest\/v1$/i, '');
+const SUPABASE_SERVICE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
 const IS_VERCEL = Boolean(process.env.VERCEL);
 
 export function getDbMode() {
@@ -95,10 +96,14 @@ async function supabaseFetch(endpoint, options = {}) {
   const url = `${SUPABASE_URL}/rest/v1/${endpoint}`;
   const headers = {
     apikey: SUPABASE_SERVICE_KEY,
-    Authorization: `Bearer ${SUPABASE_SERVICE_KEY}`,
     'Content-Type': 'application/json',
     ...options.headers,
   };
+  // Legacy JWT service_role keys (eyJ...) use Authorization: Bearer;
+  // New Supabase opaque sb_secret_ keys must ONLY use the apikey header.
+  if (!SUPABASE_SERVICE_KEY.startsWith('sb_secret_')) {
+    headers.Authorization = `Bearer ${SUPABASE_SERVICE_KEY}`;
+  }
 
   const res = await fetch(url, {
     method: options.method || 'GET',
