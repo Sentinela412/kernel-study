@@ -627,7 +627,7 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
                   <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
                 </button>
               </div>
-            ) : isHardware ? (
+            ) : (isHardware ? (
               {/* Hardware: UD1, UD2-UD3, UD4-UD5, FINAL */}
               <div className="space-y-3">
                 {/* Test Evaluable UD1 */}
@@ -720,7 +720,7 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
                   </button>
                 ))}
               </div>
-            )}
+            ))}
           </div>
         </div>
       )}
