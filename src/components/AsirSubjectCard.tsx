@@ -269,7 +269,9 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
     sound.playClick();
     setModalStep('closed');
 
-    const filtered = exam.questions.filter((q) => categories.includes(q.category));
+    const filtered = exam.questions.filter(
+      (q) => q.category !== undefined && categories.includes(q.category),
+    );
 
     const subExam: Exam = {
       ...exam,
@@ -627,8 +629,7 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
                   <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
                 </button>
               </div>
-            ) : (isHardware ? (
-              {/* Hardware: UD1, UD2-UD3, UD4-UD5, FINAL */}
+            ) : isHardware ? (
               <div className="space-y-3">
                 {/* Test Evaluable UD1 */}
                 <button
@@ -720,7 +721,7 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
                   </button>
                 ))}
               </div>
-            ))}
+            )}
           </div>
         </div>
       )}
