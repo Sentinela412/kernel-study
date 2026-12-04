@@ -2809,8 +2809,8 @@ export const DEFAULT_EXAMS: Exam[] = [
         explanation: 'Autenticación = verificar identidad. Autorización = determinar permisos.'
       },
       {
-        id: 'gbd-ud78-t2-1',
-        category: 'gbd-ud78-test2',
+        id: 'gbd-ud78-t1-11',
+        category: 'gbd-ud78-test1',
         text: '¿Qué instrucción concede un privilegio a un usuario o rol?',
         options: [
           'ROLLBACK',
@@ -2822,8 +2822,8 @@ export const DEFAULT_EXAMS: Exam[] = [
         explanation: 'GRANT asigna privilegios sobre objetos de la base de datos a usuarios o roles.'
       },
       {
-        id: 'gbd-ud78-t2-2',
-        category: 'gbd-ud78-test2',
+        id: 'gbd-ud78-t1-12',
+        category: 'gbd-ud78-test1',
         text: '¿Qué comando ejecuta normalmente un procedimiento almacenado en MySQL?',
         options: [
           'TRIGGER',
@@ -2835,8 +2835,8 @@ export const DEFAULT_EXAMS: Exam[] = [
         explanation: 'En MySQL se invoca un procedimiento almacenado con CALL nombre_procedimiento(parámetros).'
       },
       {
-        id: 'gbd-ud78-t2-3',
-        category: 'gbd-ud78-test2',
+        id: 'gbd-ud78-t1-13',
+        category: 'gbd-ud78-test1',
         text: '¿Qué comando se utiliza para eliminar un procedimiento almacenado en SQL?',
         options: [
           'DELETE PROCEDURE',
@@ -2848,8 +2848,8 @@ export const DEFAULT_EXAMS: Exam[] = [
         explanation: 'DROP PROCEDURE elimina la definición del procedimiento almacenado del catálogo del SGBD.'
       },
       {
-        id: 'gbd-ud78-t2-4',
-        category: 'gbd-ud78-test2',
+        id: 'gbd-ud78-t1-14',
+        category: 'gbd-ud78-test1',
         text: '¿Qué ventaja tiene capturar errores con TRY...CATCH en SQL Server?',
         options: [
           'Desactiva todos los bloqueos',
@@ -2861,8 +2861,8 @@ export const DEFAULT_EXAMS: Exam[] = [
         explanation: 'TRY...CATCH permite interceptar errores y manejarlos de forma ordenada dentro de un bloque.'
       },
       {
-        id: 'gbd-ud78-t2-5',
-        category: 'gbd-ud78-test2',
+        id: 'gbd-ud78-t1-15',
+        category: 'gbd-ud78-test1',
         text: '¿Qué técnica protege datos aunque alguien acceda al soporte físico de almacenamiento?',
         options: [
           'Cifrado de datos en reposo',
@@ -2874,8 +2874,8 @@ export const DEFAULT_EXAMS: Exam[] = [
         explanation: 'El cifrado en reposo hace que los datos sean ilegibles sin la clave, incluso con acceso físico a los discos.'
       },
       {
-        id: 'gbd-ud78-t2-6',
-        category: 'gbd-ud78-test2',
+        id: 'gbd-ud78-t1-16',
+        category: 'gbd-ud78-test1',
         text: '¿Qué estructura repite instrucciones mientras se cumple una condición?',
         options: [
           'FOREIGN KEY',
@@ -2887,8 +2887,8 @@ export const DEFAULT_EXAMS: Exam[] = [
         explanation: 'WHILE ejecuta un bloque de instrucciones repetidamente mientras la condición sea verdadera.'
       },
       {
-        id: 'gbd-ud78-t2-7',
-        category: 'gbd-ud78-test2',
+        id: 'gbd-ud78-t1-17',
+        category: 'gbd-ud78-test1',
         text: '¿Qué técnica permite mover grandes cantidades de filas de forma eficiente?',
         options: [
           'Creación de vistas',
@@ -2900,8 +2900,8 @@ export const DEFAULT_EXAMS: Exam[] = [
         explanation: 'La importación/exportación masiva (Bulk Copy, BULK INSERT, SSIS) mueve miles de filas en lote.'
       },
       {
-        id: 'gbd-ud78-t2-8',
-        category: 'gbd-ud78-test2',
+        id: 'gbd-ud78-t1-18',
+        category: 'gbd-ud78-test1',
         text: '¿Qué herramientas de SQL Server se utilizan para procesos de integración y transferencia de datos?',
         options: [
           'HTML y CSS',
@@ -2913,8 +2913,8 @@ export const DEFAULT_EXAMS: Exam[] = [
         explanation: 'DTS y SSIS son las herramientas de ETL e integración de datos de SQL Server.'
       },
       {
-        id: 'gbd-ud78-t2-9',
-        category: 'gbd-ud78-test2',
+        id: 'gbd-ud78-t1-19',
+        category: 'gbd-ud78-test1',
         text: '¿Qué copia contiene los cambios realizados desde la última copia de cualquier tipo?',
         options: [
           'Copia incremental',
@@ -2926,8 +2926,8 @@ export const DEFAULT_EXAMS: Exam[] = [
         explanation: 'Una copia incremental guarda solo los cambios desde la última copia de cualquier tipo.'
       },
       {
-        id: 'gbd-ud78-t2-10',
-        category: 'gbd-ud78-test2',
+        id: 'gbd-ud78-t1-20',
+        category: 'gbd-ud78-test1',
         text: '¿Qué tipo de backup facilita recuperar con rapidez toda la base, pero consume más espacio?',
         options: [
           'Exportación CSV parcial',
