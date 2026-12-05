@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Exam, StudyMode } from '../types';
 import { Play, Brain, X, ChevronRight, Award, Clock, BookOpen, GraduationCap, FileText, Trophy } from 'lucide-react';
 import { sound } from '../utils/audio';
+import { HARDWARE_UD2_UD3_QUESTIONS, HARDWARE_UD4_UD5_QUESTIONS } from '../data/hardwareEvaluableQuestions';
 
 interface AsirSubjectCardProps {
   exam: Exam;
@@ -265,20 +266,20 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
     onStartExam(subExam, 'exam');
   };
 
-  const handleHwUdGroupSelect = (categories: string[], label: string, udLabel: string) => {
+  const handleHwUdGroupSelect = (udLabel: 'ud2-ud3' | 'ud4-ud5', label: string) => {
     sound.playClick();
     setModalStep('closed');
 
-    const filtered = exam.questions.filter(
-      (q) => q.category !== undefined && categories.includes(q.category),
-    );
+    const questions = udLabel === 'ud2-ud3'
+      ? HARDWARE_UD2_UD3_QUESTIONS
+      : HARDWARE_UD4_UD5_QUESTIONS;
 
     const subExam: Exam = {
       ...exam,
       id: `${exam.id}-hw-${udLabel}`,
       title: `${exam.title.split(' - ')[1] ?? exam.title} · Test Evaluable ${label}`,
-      questions: filtered.length > 0 ? filtered : exam.questions,
-      timeLimitMinutes: filtered.length > 0 ? Math.max(10, Math.ceil(filtered.length * 1.5)) : exam.timeLimitMinutes,
+      questions,
+      timeLimitMinutes: Math.max(10, Math.ceil(questions.length * 1.5)),
     };
 
     onStartExam(subExam, 'exam');
@@ -650,7 +651,7 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
 
                 {/* Test Evaluable UD2 y UD3 */}
                 <button
-                  onClick={() => handleHwUdGroupSelect(['ud2', 'ud3'], 'UD2 y UD3', 'ud2-ud3')}
+                  onClick={() => handleHwUdGroupSelect('ud2-ud3', 'UD2 y UD3')}
                   className="w-full p-4 rounded-2xl bg-white/10 hover:bg-[#c8f53c] text-white hover:text-[#001779] border border-white/10 hover:border-transparent transition-all duration-200 flex items-center justify-between group"
                 >
                   <div className="flex items-center gap-3.5 text-left">
@@ -667,7 +668,7 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
 
                 {/* Test Evaluable UD4 y UD5 */}
                 <button
-                  onClick={() => handleHwUdGroupSelect(['ud4', 'ud5'], 'UD4 y UD5', 'ud4-ud5')}
+                  onClick={() => handleHwUdGroupSelect('ud4-ud5', 'UD4 y UD5')}
                   className="w-full p-4 rounded-2xl bg-white/10 hover:bg-[#c8f53c] text-white hover:text-[#001779] border border-white/10 hover:border-transparent transition-all duration-200 flex items-center justify-between group"
                 >
                   <div className="flex items-center gap-3.5 text-left">
