@@ -3,7 +3,11 @@ import { Exam, StudyMode } from '../types';
 import { Play, Brain, X, ChevronRight, Award, Clock, BookOpen, GraduationCap, FileText, Trophy } from 'lucide-react';
 import { sound } from '../utils/audio';
 import { HARDWARE_UD2_UD3_QUESTIONS, HARDWARE_UD4_UD5_QUESTIONS } from '../data/hardwareEvaluableQuestions';
-import { IAW_UD7_UD8_QUESTIONS } from '../data/iawEvaluableQuestions';
+import {
+  IAW_UD1_UD2_UD3_QUESTIONS,
+  IAW_UD4_UD5_QUESTIONS,
+  IAW_UD6_UD7_QUESTIONS,
+} from '../data/iawEvaluableQuestionBanks';
 import {
   OS_UD1_UD2_UD3_QUESTIONS,
   OS_UD4_UD5_UD6_QUESTIONS,
@@ -88,8 +92,8 @@ const HW_UNITS = [
 
 const IAW_EVALUABLE_BLOCKS = [
   { id: 'ud1-ud2-ud3', label: 'UD1-UD2-UD3', description: 'Unidades Didácticas 1, 2 y 3', icon: <BookOpen className="w-5 h-5" />, color: 'bg-blue-500/20' },
-  { id: 'ud4-ud5-ud6', label: 'UD4-UD5-UD6', description: 'Unidades Didácticas 4, 5 y 6', icon: <FileText className="w-5 h-5" />, color: 'bg-purple-500/20' },
-  { id: 'ud7-ud8', label: 'UD7-UD8', description: 'Unidades Didácticas 7 y 8', icon: <GraduationCap className="w-5 h-5" />, color: 'bg-teal-500/20' },
+  { id: 'ud4-ud5', label: 'UD4-UD5', description: 'Unidades Didácticas 4 y 5', icon: <FileText className="w-5 h-5" />, color: 'bg-purple-500/20' },
+  { id: 'ud6-ud7', label: 'UD6-UD7', description: 'Unidades Didácticas 6 y 7', icon: <GraduationCap className="w-5 h-5" />, color: 'bg-teal-500/20' },
 ] as const;
 
 const OS_EVALUABLE_BLOCKS = [
@@ -308,7 +312,12 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
     sound.playClick();
     setModalStep('closed');
 
-    const questions = block === 'ud7-ud8' ? IAW_UD7_UD8_QUESTIONS : exam.questions;
+    const questionBanks = {
+      'ud1-ud2-ud3': IAW_UD1_UD2_UD3_QUESTIONS,
+      'ud4-ud5': IAW_UD4_UD5_QUESTIONS,
+      'ud6-ud7': IAW_UD6_UD7_QUESTIONS,
+    };
+    const questions = questionBanks[block];
     const subExam: Exam = {
       ...exam,
       id: `${exam.id}-${block}`,
