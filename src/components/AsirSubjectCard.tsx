@@ -4,6 +4,11 @@ import { Play, Brain, X, ChevronRight, Award, Clock, BookOpen, GraduationCap, Fi
 import { sound } from '../utils/audio';
 import { HARDWARE_UD2_UD3_QUESTIONS, HARDWARE_UD4_UD5_QUESTIONS } from '../data/hardwareEvaluableQuestions';
 import { IAW_UD7_UD8_QUESTIONS } from '../data/iawEvaluableQuestions';
+import {
+  OS_UD1_UD2_UD3_QUESTIONS,
+  OS_UD4_UD5_UD6_QUESTIONS,
+  OS_UD7_UD8_QUESTIONS,
+} from '../data/operatingSystemsEvaluableQuestions';
 
 interface AsirSubjectCardProps {
   exam: Exam;
@@ -87,6 +92,12 @@ const IAW_EVALUABLE_BLOCKS = [
   { id: 'ud7-ud8', label: 'UD7-UD8', description: 'Unidades Didácticas 7 y 8', icon: <GraduationCap className="w-5 h-5" />, color: 'bg-teal-500/20' },
 ] as const;
 
+const OS_EVALUABLE_BLOCKS = [
+  { id: 'ud1-ud2-ud3', label: 'UD1-UD2-UD3', description: 'Unidades Didácticas 1, 2 y 3', icon: <BookOpen className="w-5 h-5" />, color: 'bg-blue-500/20' },
+  { id: 'ud4-ud5-ud6', label: 'UD4-UD5-UD6', description: 'Unidades Didácticas 4, 5 y 6', icon: <FileText className="w-5 h-5" />, color: 'bg-purple-500/20' },
+  { id: 'ud7-ud8', label: 'UD7-UD8', description: 'Unidades Didácticas 7 y 8', icon: <GraduationCap className="w-5 h-5" />, color: 'bg-teal-500/20' },
+] as const;
+
 export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
   exam,
   onStartExam,
@@ -97,6 +108,7 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
   const isHardware = exam.id === 'asir-hardware';
   const isBasesDatos = exam.id === 'asir-bases-datos';
   const isAppWeb = exam.id === 'asir-aplicaciones-web';
+  const isOperatingSystems = exam.id === 'asir-sistemas-operativos';
 
   // SVG Icon dispatcher matching the user's images
   const renderSubjectIcon = () => {
@@ -297,6 +309,27 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
     setModalStep('closed');
 
     const questions = block === 'ud7-ud8' ? IAW_UD7_UD8_QUESTIONS : exam.questions;
+    const subExam: Exam = {
+      ...exam,
+      id: `${exam.id}-${block}`,
+      title: `${exam.title.split(' - ')[1] ?? exam.title} · Test Evaluable ${block.toUpperCase()}`,
+      questions,
+      timeLimitMinutes: Math.max(10, Math.ceil(questions.length * 1.5)),
+    };
+
+    onStartExam(subExam, 'exam');
+  };
+
+  const handleOsEvaluableSelect = (block: typeof OS_EVALUABLE_BLOCKS[number]['id']) => {
+    sound.playClick();
+    setModalStep('closed');
+
+    const questionBanks = {
+      'ud1-ud2-ud3': OS_UD1_UD2_UD3_QUESTIONS,
+      'ud4-ud5-ud6': OS_UD4_UD5_UD6_QUESTIONS,
+      'ud7-ud8': OS_UD7_UD8_QUESTIONS,
+    };
+    const questions = questionBanks[block];
     const subExam: Exam = {
       ...exam,
       id: `${exam.id}-${block}`,
@@ -574,7 +607,43 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
             </div>
 
             {/* Si es Gestión de bases de datos: mostrar opción UD1-UD2-UD3 y FINAL */}
-            {isAppWeb ? (
+            {isOperatingSystems ? (
+              <div className="space-y-3">
+                {OS_EVALUABLE_BLOCKS.map((block) => (
+                  <button
+                    key={block.id}
+                    onClick={() => handleOsEvaluableSelect(block.id)}
+                    className="w-full p-4 rounded-2xl bg-white/10 hover:bg-[#c8f53c] text-white hover:text-[#001779] border border-white/10 hover:border-transparent transition-all duration-200 flex items-center justify-between group"
+                  >
+                    <div className="flex items-center gap-3.5 text-left">
+                      <div className={`p-3 rounded-xl ${block.color} group-hover:bg-[#001779]/20 text-[#c8f53c] group-hover:text-[#001779] transition-colors`}>
+                        {block.icon}
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-sm sm:text-base">Test Evaluable {block.label}</h4>
+                        <p className="text-xs opacity-80">{block.description}</p>
+                      </div>
+                    </div>
+                    <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                  </button>
+                ))}
+                <button
+                  onClick={() => handleSubModeSelect('final')}
+                  className="w-full p-4 rounded-2xl bg-white/10 hover:bg-[#c8f53c] text-white hover:text-[#001779] border border-white/10 hover:border-transparent transition-all duration-200 flex items-center justify-between group"
+                >
+                  <div className="flex items-center gap-3.5 text-left">
+                    <div className="p-3 rounded-xl bg-amber-500/20 group-hover:bg-[#001779]/20 text-[#c8f53c] group-hover:text-[#001779] transition-colors">
+                      <Trophy className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-sm sm:text-base">Test Evaluable FINAL</h4>
+                      <p className="text-xs opacity-80">Examen completo · Todas las unidades</p>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                </button>
+              </div>
+            ) : isAppWeb ? (
               <div className="space-y-3">
                 {IAW_EVALUABLE_BLOCKS.map((block) => (
                   <button
