@@ -8,6 +8,7 @@ import {
   IAW_UD4_UD5_QUESTIONS,
   IAW_UD6_UD7_QUESTIONS,
 } from '../data/iawEvaluableQuestionBanks';
+import { IAW_FINAL_EVALUABLE_QUESTIONS } from '../data/iawFinalEvaluableQuestions';
 import {
   OS_UD1_UD2_UD3_QUESTIONS,
   OS_UD4_UD5_UD6_QUESTIONS,
@@ -223,6 +224,22 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
     setModalStep('closed');
 
     const questions = GBD_FINAL_EVALUABLE_QUESTIONS;
+    const subExam: Exam = {
+      ...exam,
+      id: `${exam.id}-final`,
+      title: `${exam.title.split(' - ')[1] ?? exam.title} · Test Evaluable FINAL`,
+      questions,
+      timeLimitMinutes: Math.max(10, Math.ceil(questions.length * 1.5)),
+    };
+
+    onStartExam(subExam, 'exam');
+  };
+
+  const handleIawFinalSelect = () => {
+    sound.playClick();
+    setModalStep('closed');
+
+    const questions = IAW_FINAL_EVALUABLE_QUESTIONS;
     const subExam: Exam = {
       ...exam,
       id: `${exam.id}-final`,
@@ -690,7 +707,7 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
                   </button>
                 ))}
                 <button
-                  onClick={() => handleSubModeSelect('final')}
+                  onClick={handleIawFinalSelect}
                   className="w-full p-4 rounded-2xl bg-white/10 hover:bg-[#c8f53c] text-white hover:text-[#001779] border border-white/10 hover:border-transparent transition-all duration-200 flex items-center justify-between group"
                 >
                   <div className="flex items-center gap-3.5 text-left">
