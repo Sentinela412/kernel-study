@@ -28,6 +28,7 @@ import {
 } from '../data/osUd2PracticeQuestions';
 import { OS_FINAL_EVALUABLE_QUESTIONS } from '../data/operatingSystemsFinalEvaluableQuestions';
 import { OS_FINAL_2_EVALUABLE_QUESTIONS } from '../data/operatingSystemsFinal2EvaluableQuestions';
+import { OS_FINAL_3_EVALUABLE_QUESTIONS } from '../data/operatingSystemsFinal3EvaluableQuestions';
 import { GBD_FINAL_EVALUABLE_QUESTIONS } from '../data/gbdFinalEvaluableQuestions';
 import { GBD_FINAL_2_EVALUABLE_QUESTIONS } from '../data/gbdFinal2EvaluableQuestions';
 import { GBD_UD78_EVALUABLE_TEST_2_QUESTIONS } from '../data/gbdUd78EvaluableTest2Questions';
@@ -304,13 +305,15 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
     setModalStep('os-final-nested');
   };
 
-  const handleOsFinalTestSelect = (testNum: 1 | 2) => {
+  const handleOsFinalTestSelect = (testNum: 1 | 2 | 3) => {
     sound.playClick();
     setModalStep('closed');
 
     const questions = testNum === 1
       ? OS_FINAL_EVALUABLE_QUESTIONS
-      : OS_FINAL_2_EVALUABLE_QUESTIONS;
+      : testNum === 2
+        ? OS_FINAL_2_EVALUABLE_QUESTIONS
+        : OS_FINAL_3_EVALUABLE_QUESTIONS;
     const subExam: Exam = {
       ...exam,
       id: `${exam.id}-final-test${testNum}`,
@@ -1148,8 +1151,8 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
                   className="w-full p-4 rounded-2xl bg-white/10 hover:bg-[#c8f53c] text-white hover:text-[#001779] border border-white/10 hover:border-transparent transition-all duration-200 flex items-center justify-between group"
                 >
                   <div className="flex items-center gap-3.5 text-left">
-                    <div className={`p-3 rounded-xl ${testNum === 1 ? 'bg-blue-500/20' : 'bg-purple-500/20'} group-hover:bg-[#001779]/20 text-[#c8f53c] group-hover:text-[#001779] transition-colors`}>
-                      {testNum === 1 ? <FileText className="w-5 h-5" /> : <GraduationCap className="w-5 h-5" />}
+                    <div className={`p-3 rounded-xl ${testNum === 1 ? 'bg-blue-500/20' : testNum === 2 ? 'bg-purple-500/20' : 'bg-teal-500/20'} group-hover:bg-[#001779]/20 text-[#c8f53c] group-hover:text-[#001779] transition-colors`}>
+                      {testNum === 1 ? <FileText className="w-5 h-5" /> : testNum === 2 ? <GraduationCap className="w-5 h-5" /> : <Trophy className="w-5 h-5" />}
                     </div>
                     <div>
                       <h4 className="font-bold text-sm sm:text-base">Test Evaluable {testNum}</h4>
@@ -1655,25 +1658,25 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
               <h3 className="text-2xl font-black text-white leading-tight mt-1">{name}</h3>
               <p className="text-sm font-bold text-[#c8f53c] mt-1">Test Evaluable FINAL</p>
               <p className="text-xs text-slate-300 mt-1">
-                Selecciona cuál de los dos tests finales deseas realizar:
+                Selecciona cuál de los tres tests finales deseas realizar:
               </p>
             </div>
 
             <div className="space-y-3">
-              {([1, 2] as const).map((testNum) => (
+              {([1, 2, 3] as const).map((testNum) => (
                 <button
                   key={testNum}
                   onClick={() => handleOsFinalTestSelect(testNum)}
                   className="w-full p-4 rounded-2xl bg-white/10 hover:bg-[#c8f53c] text-white hover:text-[#001779] border border-white/10 hover:border-transparent transition-all duration-200 flex items-center justify-between group"
                 >
                   <div className="flex items-center gap-3.5 text-left">
-                    <div className={`p-3 rounded-xl ${testNum === 1 ? 'bg-blue-500/20' : 'bg-purple-500/20'} group-hover:bg-[#001779]/20 text-[#c8f53c] group-hover:text-[#001779] transition-colors`}>
-                      {testNum === 1 ? <FileText className="w-5 h-5" /> : <GraduationCap className="w-5 h-5" />}
+                    <div className={`p-3 rounded-xl ${testNum === 1 ? 'bg-blue-500/20' : testNum === 2 ? 'bg-purple-500/20' : 'bg-teal-500/20'} group-hover:bg-[#001779]/20 text-[#c8f53c] group-hover:text-[#001779] transition-colors`}>
+                      {testNum === 1 ? <FileText className="w-5 h-5" /> : testNum === 2 ? <GraduationCap className="w-5 h-5" /> : <Trophy className="w-5 h-5" />}
                     </div>
                     <div>
                       <h4 className="font-bold text-sm sm:text-base">Test Evaluable FINAL {testNum}</h4>
                       <p className="text-xs opacity-80">
-                        {testNum === 1 ? 'Banco final existente · 30 preguntas' : 'Nuevo banco final · 30 preguntas'}
+                        {testNum === 1 ? 'Banco final existente · 30 preguntas' : testNum === 2 ? 'Nuevo banco final · 30 preguntas' : 'Tercer banco final · 20 preguntas'}
                       </p>
                     </div>
                   </div>
