@@ -32,6 +32,7 @@ import { GBD_FINAL_EVALUABLE_QUESTIONS } from '../data/gbdFinalEvaluableQuestion
 import { GBD_FINAL_2_EVALUABLE_QUESTIONS } from '../data/gbdFinal2EvaluableQuestions';
 import { GBD_UD78_EVALUABLE_TEST_2_QUESTIONS } from '../data/gbdUd78EvaluableTest2Questions';
 import { IAW_UD123_EVALUABLE_TEST_2_QUESTIONS } from '../data/iawUd123EvaluableTest2Questions';
+import { IAW_UD45_EVALUABLE_TEST_2_QUESTIONS } from '../data/iawUd45EvaluableTest2Questions';
 
 interface AsirSubjectCardProps {
   exam: Exam;
@@ -137,7 +138,7 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
   onStartExam,
 }) => {
   // 'closed' | 'mode-select' | 'exam-submode' | 'gbd-nested' | 'gbd-ud456-nested' | 'gbd-smart-study' | 'gbd-ud7-nested' | 'gbd-ud8-nested' | 'hw-smart-study' | 'hw-ud4-nested' | 'iaw-smart-study' | 'iaw-ud6-nested' | 'os-smart-study' | 'os-ud1-nested' | 'os-ud2-nested'
-  const [modalStep, setModalStep] = useState<'closed' | 'mode-select' | 'exam-submode' | 'gbd-nested' | 'gbd-ud456-nested' | 'gbd-ud78-nested' | 'gbd-final-nested' | 'iaw-final-nested' | 'iaw-ud123-nested' | 'gbd-smart-study' | 'gbd-ud7-nested' | 'gbd-ud8-nested' | 'hw-smart-study' | 'hw-ud4-nested' | 'iaw-smart-study' | 'iaw-ud6-nested' | 'os-smart-study' | 'os-ud1-nested' | 'os-ud2-nested' | 'os-final-nested'>('closed');
+  const [modalStep, setModalStep] = useState<'closed' | 'mode-select' | 'exam-submode' | 'gbd-nested' | 'gbd-ud456-nested' | 'gbd-ud78-nested' | 'gbd-final-nested' | 'iaw-final-nested' | 'iaw-ud123-nested' | 'iaw-ud45-nested' | 'gbd-smart-study' | 'gbd-ud7-nested' | 'gbd-ud8-nested' | 'hw-smart-study' | 'hw-ud4-nested' | 'iaw-smart-study' | 'iaw-ud6-nested' | 'os-smart-study' | 'os-ud1-nested' | 'os-ud2-nested' | 'os-final-nested'>('closed');
 
   const isHardware = exam.id === 'asir-hardware';
   const isBasesDatos = exam.id === 'asir-bases-datos';
@@ -417,11 +418,14 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
       setModalStep('iaw-ud123-nested');
       return;
     }
+    if (block === 'ud4-ud5') {
+      setModalStep('iaw-ud45-nested');
+      return;
+    }
 
     setModalStep('closed');
 
     const questionBanks = {
-      'ud4-ud5': IAW_UD4_UD5_QUESTIONS,
       'ud6-ud7': IAW_UD6_UD7_QUESTIONS,
     };
     const questions = questionBanks[block];
@@ -429,6 +433,24 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
       ...exam,
       id: `${exam.id}-${block}`,
       title: `${exam.title.split(' - ')[1] ?? exam.title} · Test Evaluable ${block.toUpperCase()}`,
+      questions,
+      timeLimitMinutes: Math.max(10, Math.ceil(questions.length * 1.5)),
+    };
+
+    onStartExam(subExam, 'exam');
+  };
+
+  const handleIawUd45TestSelect = (testNum: 1 | 2) => {
+    sound.playClick();
+    setModalStep('closed');
+
+    const questions = testNum === 1
+      ? IAW_UD4_UD5_QUESTIONS
+      : IAW_UD45_EVALUABLE_TEST_2_QUESTIONS;
+    const subExam: Exam = {
+      ...exam,
+      id: `${exam.id}-ud4-ud5-test${testNum}`,
+      title: `${exam.title.split(' - ')[1] ?? exam.title} · Test Evaluable ${testNum}`,
       questions,
       timeLimitMinutes: Math.max(10, Math.ceil(questions.length * 1.5)),
     };
@@ -1101,6 +1123,58 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
                       <h4 className="font-bold text-sm sm:text-base">Test Evaluable {testNum}</h4>
                       <p className="text-xs opacity-80">
                         {testNum === 1 ? 'Banco existente · UD1-UD2-UD3' : 'Nuevo banco · 20 preguntas'}
+                      </p>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── MODAL PASO 3 (IAW UD4-UD5): Test 1 y Test 2 ── */}
+      {modalStep === 'iaw-ud45-nested' && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-lg bg-[#071355] border-2 border-[#c8f53c]/40 rounded-3xl p-6 sm:p-8 shadow-2xl relative animate-fadeIn text-slate-100">
+            <button
+              onClick={closeModal}
+              className="absolute top-5 right-5 p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="mb-6">
+              <button
+                onClick={() => { sound.playClick(); setModalStep('exam-submode'); }}
+                className="text-xs text-[#c8f53c] hover:underline mb-2 flex items-center gap-1 opacity-80 hover:opacity-100"
+              >
+                ← Volver
+              </button>
+              <span className="text-xs font-black uppercase tracking-wider text-[#c8f53c]">{code}</span>
+              <h3 className="text-2xl font-black text-white leading-tight mt-1">{name}</h3>
+              <p className="text-sm font-bold text-[#c8f53c] mt-1">Test Evaluable UD4-UD5</p>
+              <p className="text-xs text-slate-300 mt-1">
+                Selecciona cuál de los dos tests deseas realizar:
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              {([1, 2] as const).map((testNum) => (
+                <button
+                  key={testNum}
+                  onClick={() => handleIawUd45TestSelect(testNum)}
+                  className="w-full p-4 rounded-2xl bg-white/10 hover:bg-[#c8f53c] text-white hover:text-[#001779] border border-white/10 hover:border-transparent transition-all duration-200 flex items-center justify-between group"
+                >
+                  <div className="flex items-center gap-3.5 text-left">
+                    <div className={`p-3 rounded-xl ${testNum === 1 ? 'bg-blue-500/20' : 'bg-purple-500/20'} group-hover:bg-[#001779]/20 text-[#c8f53c] group-hover:text-[#001779] transition-colors`}>
+                      {testNum === 1 ? <FileText className="w-5 h-5" /> : <GraduationCap className="w-5 h-5" />}
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-sm sm:text-base">Test Evaluable {testNum}</h4>
+                      <p className="text-xs opacity-80">
+                        {testNum === 1 ? 'Banco existente · UD4-UD5' : 'Nuevo banco · 20 preguntas'}
                       </p>
                     </div>
                   </div>
