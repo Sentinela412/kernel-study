@@ -1,0 +1,24 @@
+import { Question } from '../types';
+
+export const HARDWARE_UD23_EVALUABLE_TEST_2_QUESTIONS: Question[] = [
+  { id: 'hw-ud23-evaluable-test2-1', text: '¿Qué tipo de almacenamiento secundario es apreciado por su rapidez y durabilidad?', options: ['HDD', 'USB', 'SSD', 'CD/DVD'], correctIndex: 2 },
+  { id: 'hw-ud23-evaluable-test2-2', text: '¿Qué tipo de respaldo implica copiar todos los datos del sistema en un solo proceso?', options: ['Respaldo completo', 'Respaldo parcial', 'Respaldo incremental', 'Respaldo diferencial'], correctIndex: 0 },
+  { id: 'hw-ud23-evaluable-test2-3', text: '¿Qué protocolo es utilizado por los navegadores web para transferir y renderizar páginas web?', options: ['SMTP', 'FTP', 'HTTP', 'POP3'], correctIndex: 2 },
+  { id: 'hw-ud23-evaluable-test2-4', text: '¿Qué metodología se destaca por su capacidad de adaptarse rápidamente a los cambios en el desarrollo de software?', options: ['V-Model', 'Spiral', 'Metodologías ágiles', 'Waterfall'], correctIndex: 2 },
+  { id: 'hw-ud23-evaluable-test2-5', text: '¿Qué tipo de herramienta es ClamAV?', options: ['Firewall', 'Codec', 'Administración de discos ópticos', 'Antivirus'], correctIndex: 3 },
+  { id: 'hw-ud23-evaluable-test2-6', text: '¿Qué herramienta es utilizada para la monitorización de redes?', options: ['Chef', 'Nagios', 'Puppet', 'Ansible'], correctIndex: 1 },
+  { id: 'hw-ud23-evaluable-test2-7', text: '¿Qué herramienta está específicamente orientada a recuperar archivos borrados en Windows, incluso después de vaciar la papelera?', options: ['Programador de tareas', 'Desfragmentador de disco', 'Administrador de discos', 'Recuva'], correctIndex: 3 },
+  { id: 'hw-ud23-evaluable-test2-8', text: '¿Qué herramienta es utilizada para la gestión de discos ópticos dañados?', options: ['Recuva', 'IsoBuster', 'TestDisk', 'PhotoRec'], correctIndex: 1 },
+  { id: 'hw-ud23-evaluable-test2-9', text: '¿Qué herramienta está específicamente orientada a crear y grabar imágenes ISO?', options: ['GIMP', 'ImgBurn', 'Wireshark', 'WinZip'], correctIndex: 1 },
+  { id: 'hw-ud23-evaluable-test2-10', text: '¿Qué proceso implica la creación de múltiples máquinas virtuales en una única máquina física, proporcionando un entorno flexible y eficiente?', options: ['Emulación', 'Virtualización', 'Paravirtualización', 'Contenedores'], correctIndex: 1 },
+  { id: 'hw-ud23-evaluable-test2-11', text: '¿Cuál es la principal ventaja de utilizar imágenes de respaldo completas?', options: ['Requieren menos espacio de almacenamiento', 'No necesitan actualizaciones', 'Solo copian archivos específicos', 'Garantizan una restauración completa y en menos tiempo'], correctIndex: 3 },
+  { id: 'hw-ud23-evaluable-test2-12', text: '¿Qué archivo en sistemas Windows NT, 2000, XP y Server 2003 permite seleccionar el sistema operativo a iniciar?', options: ['GRUB', 'BOOT.INI', 'BOOTMGR', 'LILO'], correctIndex: 1 },
+  { id: 'hw-ud23-evaluable-test2-13', text: '¿Qué utilidad resulta más adecuada para liberar espacio eliminando archivos temporales y residuos de instalaciones?', options: ['Una herramienta de limpieza y mantenimiento del sistema', 'Un gestor de contraseñas', 'Un cliente de correo', 'Un editor de vídeo'], correctIndex: 0 },
+  { id: 'hw-ud23-evaluable-test2-14', text: '¿Qué tipo de almacenamiento en red permite conexiones de alta velocidad entre servidores y dispositivos de almacenamiento?', options: ['SAN', 'RAID', 'NAS', 'SSD'], correctIndex: 0 },
+  { id: 'hw-ud23-evaluable-test2-15', text: '¿Qué utilidad se emplea para crear o manipular particiones en un sistema Linux?', options: ['Un navegador web', 'Paint', 'fdisk, parted o herramientas equivalentes de particionado', 'PowerPoint'], correctIndex: 2 },
+  { id: 'hw-ud23-evaluable-test2-16', text: '¿Qué gestor de arranque permite seleccionar sistemas operativos y ejecutar comandos desde su propia línea de comandos?', options: ['LILO', 'NTLDR', 'GRUB', 'BOOT.INI'], correctIndex: 2 },
+  { id: 'hw-ud23-evaluable-test2-17', text: '¿Qué herramienta en Linux permite automatizar el proceso de copia de seguridad y configuración de imágenes de respaldo?', options: ['tar', 'dd', 'rsync', 'sbackup'], correctIndex: 3 },
+  { id: 'hw-ud23-evaluable-test2-18', text: '¿Qué tipo de memoria es volátil y pierde sus datos al apagar el equipo?', options: ['SSD', 'CMOS', 'RAM', 'BIOS'], correctIndex: 2 },
+  { id: 'hw-ud23-evaluable-test2-19', text: '¿Qué tipo de software es Microsoft Office?', options: ['Antivirus', 'Suite ofimática', 'Entorno de desarrollo', 'Sistema operativo'], correctIndex: 1 },
+  { id: 'hw-ud23-evaluable-test2-20', text: 'Si un servidor necesita alta velocidad de acceso y gran ancho de banda para bases de datos de alto rendimiento, ¿qué tecnología de almacenamiento en red sería la más adecuada?', options: ['NAS', 'Almacenamiento en la nube', 'Almacenamiento local', 'SAN'], correctIndex: 3 },
+];
