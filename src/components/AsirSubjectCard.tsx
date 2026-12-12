@@ -30,6 +30,7 @@ import { OS_FINAL_EVALUABLE_QUESTIONS } from '../data/operatingSystemsFinalEvalu
 import { OS_FINAL_2_EVALUABLE_QUESTIONS } from '../data/operatingSystemsFinal2EvaluableQuestions';
 import { GBD_FINAL_EVALUABLE_QUESTIONS } from '../data/gbdFinalEvaluableQuestions';
 import { GBD_FINAL_2_EVALUABLE_QUESTIONS } from '../data/gbdFinal2EvaluableQuestions';
+import { GBD_UD78_EVALUABLE_TEST_2_QUESTIONS } from '../data/gbdUd78EvaluableTest2Questions';
 
 interface AsirSubjectCardProps {
   exam: Exam;
@@ -356,13 +357,16 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
 
     const categoryKey = `gbd-ud78-test${testNum}`;
     const filtered = exam.questions.filter((q) => q.category === categoryKey);
+    const questions = testNum === 2
+      ? GBD_UD78_EVALUABLE_TEST_2_QUESTIONS
+      : filtered.length > 0 ? filtered : exam.questions;
 
     const subExam: Exam = {
       ...exam,
       id: `${exam.id}-ud78-test${testNum}`,
       title: `${exam.title.split(' - ')[1] ?? exam.title} · Test Evaluable ${testNum} (UD7-UD8)`,
-      questions: filtered.length > 0 ? filtered : exam.questions,
-      timeLimitMinutes: filtered.length > 0 ? Math.max(10, Math.ceil(filtered.length * 1.5)) : exam.timeLimitMinutes,
+      questions,
+      timeLimitMinutes: testNum === 2 ? Math.max(10, Math.ceil(questions.length * 1.5)) : filtered.length > 0 ? Math.max(10, Math.ceil(filtered.length * 1.5)) : exam.timeLimitMinutes,
     };
 
     onStartExam(subExam, 'exam');
