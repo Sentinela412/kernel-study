@@ -26,6 +26,7 @@ import {
   OS_UD2_PRACTICE_TEST_4_QUESTIONS,
 } from '../data/osUd2PracticeQuestions';
 import { OS_FINAL_EVALUABLE_QUESTIONS } from '../data/operatingSystemsFinalEvaluableQuestions';
+import { OS_FINAL_2_EVALUABLE_QUESTIONS } from '../data/operatingSystemsFinal2EvaluableQuestions';
 import { GBD_FINAL_EVALUABLE_QUESTIONS } from '../data/gbdFinalEvaluableQuestions';
 import { GBD_FINAL_2_EVALUABLE_QUESTIONS } from '../data/gbdFinal2EvaluableQuestions';
 
@@ -133,7 +134,7 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
   onStartExam,
 }) => {
   // 'closed' | 'mode-select' | 'exam-submode' | 'gbd-nested' | 'gbd-ud456-nested' | 'gbd-smart-study' | 'gbd-ud7-nested' | 'gbd-ud8-nested' | 'hw-smart-study' | 'hw-ud4-nested' | 'iaw-smart-study' | 'iaw-ud6-nested' | 'os-smart-study' | 'os-ud1-nested' | 'os-ud2-nested'
-  const [modalStep, setModalStep] = useState<'closed' | 'mode-select' | 'exam-submode' | 'gbd-nested' | 'gbd-ud456-nested' | 'gbd-ud78-nested' | 'gbd-final-nested' | 'gbd-smart-study' | 'gbd-ud7-nested' | 'gbd-ud8-nested' | 'hw-smart-study' | 'hw-ud4-nested' | 'iaw-smart-study' | 'iaw-ud6-nested' | 'os-smart-study' | 'os-ud1-nested' | 'os-ud2-nested'>('closed');
+  const [modalStep, setModalStep] = useState<'closed' | 'mode-select' | 'exam-submode' | 'gbd-nested' | 'gbd-ud456-nested' | 'gbd-ud78-nested' | 'gbd-final-nested' | 'gbd-smart-study' | 'gbd-ud7-nested' | 'gbd-ud8-nested' | 'hw-smart-study' | 'hw-ud4-nested' | 'iaw-smart-study' | 'iaw-ud6-nested' | 'os-smart-study' | 'os-ud1-nested' | 'os-ud2-nested' | 'os-final-nested'>('closed');
 
   const isHardware = exam.id === 'asir-hardware';
   const isBasesDatos = exam.id === 'asir-bases-datos';
@@ -284,13 +285,20 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
 
   const handleOsFinalSelect = () => {
     sound.playClick();
+    setModalStep('os-final-nested');
+  };
+
+  const handleOsFinalTestSelect = (testNum: 1 | 2) => {
+    sound.playClick();
     setModalStep('closed');
 
-    const questions = OS_FINAL_EVALUABLE_QUESTIONS;
+    const questions = testNum === 1
+      ? OS_FINAL_EVALUABLE_QUESTIONS
+      : OS_FINAL_2_EVALUABLE_QUESTIONS;
     const subExam: Exam = {
       ...exam,
-      id: `${exam.id}-final`,
-      title: `${exam.title.split(' - ')[1] ?? exam.title} · Test Evaluable FINAL`,
+      id: `${exam.id}-final-test${testNum}`,
+      title: `${exam.title.split(' - ')[1] ?? exam.title} · Test Evaluable FINAL ${testNum}`,
       questions,
       timeLimitMinutes: Math.max(10, Math.ceil(questions.length * 1.5)),
     };
@@ -1256,6 +1264,57 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
                 <button
                   key={testNum}
                   onClick={() => handleGbdFinalTestSelect(testNum)}
+                  className="w-full p-4 rounded-2xl bg-white/10 hover:bg-[#c8f53c] text-white hover:text-[#001779] border border-white/10 hover:border-transparent transition-all duration-200 flex items-center justify-between group"
+                >
+                  <div className="flex items-center gap-3.5 text-left">
+                    <div className={`p-3 rounded-xl ${testNum === 1 ? 'bg-blue-500/20' : 'bg-purple-500/20'} group-hover:bg-[#001779]/20 text-[#c8f53c] group-hover:text-[#001779] transition-colors`}>
+                      {testNum === 1 ? <FileText className="w-5 h-5" /> : <GraduationCap className="w-5 h-5" />}
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-sm sm:text-base">Test Evaluable FINAL {testNum}</h4>
+                      <p className="text-xs opacity-80">
+                        {testNum === 1 ? 'Banco final existente · 30 preguntas' : 'Nuevo banco final · 30 preguntas'}
+                      </p>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {modalStep === 'os-final-nested' && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-lg bg-[#071355] border-2 border-[#c8f53c]/40 rounded-3xl p-6 sm:p-8 shadow-2xl relative animate-fadeIn text-slate-100">
+            <button
+              onClick={closeModal}
+              className="absolute top-5 right-5 p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="mb-6">
+              <button
+                onClick={() => { sound.playClick(); setModalStep('exam-submode'); }}
+                className="text-xs text-[#c8f53c] hover:underline mb-2 flex items-center gap-1 opacity-80 hover:opacity-100"
+              >
+                ← Volver
+              </button>
+              <span className="text-xs font-black uppercase tracking-wider text-[#c8f53c]">{code}</span>
+              <h3 className="text-2xl font-black text-white leading-tight mt-1">{name}</h3>
+              <p className="text-sm font-bold text-[#c8f53c] mt-1">Test Evaluable FINAL</p>
+              <p className="text-xs text-slate-300 mt-1">
+                Selecciona cuál de los dos tests finales deseas realizar:
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              {([1, 2] as const).map((testNum) => (
+                <button
+                  key={testNum}
+                  onClick={() => handleOsFinalTestSelect(testNum)}
                   className="w-full p-4 rounded-2xl bg-white/10 hover:bg-[#c8f53c] text-white hover:text-[#001779] border border-white/10 hover:border-transparent transition-all duration-200 flex items-center justify-between group"
                 >
                   <div className="flex items-center gap-3.5 text-left">
