@@ -77,3 +77,24 @@ export interface SecurityStatus {
   dbMode: string;
   recentEvents: SecurityAuditEvent[];
 }
+
+export interface PendingUser {
+  id: string;
+  username: string;
+  email: string;
+  role: string;
+  status: string;
+  created_at: string;
+  last_login_at: string | null;
+}
+
+export interface AdminDecisionResult {
+  ok: boolean;
+  user: PendingUser;
+  pendingCount: number;
+}
+
+export interface AdminUsersResponse {
+  pendingCount: number;
+  users: PendingUser[];
+}

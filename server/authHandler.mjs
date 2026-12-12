@@ -44,9 +44,40 @@ function formatUser(user) {
     username: user.username,
     email: user.email,
     role: user.role || 'student',
+    status: user.status || 'approved',
     createdAt: user.created_at,
     lastLoginAt: user.last_login_at || null,
   };
+}
+
+async function notifyAdminNewRequest({ username, email, ipAddress }) {
+  const webhookUrl = (process.env.ADMIN_WEBHOOK_URL || '').trim();
+  if (!webhookUrl) return;
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2500);
+    const message = `Nuevo registro pendiente en Kernel Study: ${username} (${email}) desde IP ${ipAddress}`;
+
+    if (webhookUrl.includes('ntfy.sh/')) {
+      await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { Title: 'Nueva solicitud - Kernel Study', Priority: 'high' },
+        body: message,
+        signal: controller.signal,
+      });
+    } else {
+      await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ content: message, text: message }),
+        signal: controller.signal,
+      });
+    }
+    clearTimeout(timer);
+  } catch (err) {
+    console.warn('Webhook notification failed (non-fatal):', err?.message || err);
+  }
 }
 
 function verifyOriginAndHeaders(req) {
@@ -246,13 +277,41 @@ export async function handleAuthRequest(req, res, actionPath) {
         sendJson(req, res, 200, { authenticated: false, dbMode: getDbMode() });
         return;
       }
+      if ((resolved.user.status || 'approved') !== 'approved') {
+        await dbRepo.deleteSession(resolved.tokenHash);
+        sendJson(
+          req,
+          res,
+          200,
+          { authenticated: false, dbMode: getDbMode() },
+          { 'Set-Cookie': buildSessionCookie(req, '', 0) }
+        );
+        return;
+      }
       await dbRepo.touchSession(resolved.tokenHash, new Date().toISOString());
+      const pendingCount =
+        resolved.user.role === 'admin' ? await dbRepo.countPendingUsers() : 0;
       sendJson(req, res, 200, {
         authenticated: true,
         user: formatUser(resolved.user),
+        pendingCount,
         csrfToken: resolved.session.csrf_token,
         dbMode: getDbMode(),
       });
+      return;
+    }
+
+    // ── GET /api/auth/admin/users ───────────────────────────────────────────
+    if (req.method === 'GET' && action === 'admin/users') {
+      const resolved = await resolveSession(req);
+      if (!resolved || resolved.user.role !== 'admin' || (resolved.user.status || 'approved') !== 'approved') {
+        sendJson(req, res, 403, { error: 'Acceso restringido al administrador.' });
+        return;
+      }
+
+      const users = await dbRepo.listUsersForAdmin();
+      const pendingCount = users.filter((u) => u.status === 'pending').length;
+      sendJson(req, res, 200, { pendingCount, users });
       return;
     }
 
@@ -356,6 +415,10 @@ export async function handleAuthRequest(req, res, actionPath) {
       const passwordHash = await hashPassword(body.password);
       const userId = crypto.randomUUID();
       const nowIso = new Date().toISOString();
+      const existingCount = await dbRepo.countUsers();
+      const isFirstAdmin = existingCount === 0;
+      const role = isFirstAdmin ? 'admin' : 'student';
+      const status = isFirstAdmin ? 'approved' : 'pending';
 
       const createdUser = await dbRepo.createUser({
         id: userId,
@@ -364,8 +427,34 @@ export async function handleAuthRequest(req, res, actionPath) {
         email: emailCheck.value,
         emailLower: emailCheck.lower,
         passwordHash,
+        role,
+        status,
         createdAt: nowIso,
       });
+
+      if (!isFirstAdmin) {
+        await dbRepo.logSecurityEvent({
+          eventType: 'REGISTER_PENDING_APPROVAL',
+          usernameLower: userCheck.lower,
+          ipAddress,
+          details: 'Solicitud pendiente de aprobación del administrador',
+        });
+
+        await notifyAdminNewRequest({
+          username: userCheck.value,
+          email: emailCheck.value,
+          ipAddress,
+        });
+
+        sendJson(req, res, 201, {
+          authenticated: false,
+          pendingApproval: true,
+          message:
+            'Tu cuenta ha sido registrada y está pendiente de aprobación por el administrador. Podrás iniciar sesión en cuanto acepte tu solicitud.',
+          dbMode: getDbMode(),
+        });
+        return;
+      }
 
       const rawToken = generateRandomToken(32);
       const tokenHash = sha256Hex(rawToken);
@@ -383,10 +472,10 @@ export async function handleAuthRequest(req, res, actionPath) {
       });
 
       await dbRepo.logSecurityEvent({
-        eventType: 'REGISTER_SUCCESS',
+        eventType: 'REGISTER_ADMIN_BOOTSTRAP',
         usernameLower: userCheck.lower,
         ipAddress,
-        details: 'Cuenta creada con scrypt',
+        details: 'Primer usuario creado como administrador aprobado',
       });
 
       sendJson(
@@ -396,6 +485,7 @@ export async function handleAuthRequest(req, res, actionPath) {
         {
           authenticated: true,
           user: formatUser(createdUser),
+          pendingCount: 0,
           csrfToken,
           dbMode: getDbMode(),
         },
@@ -541,6 +631,36 @@ export async function handleAuthRequest(req, res, actionPath) {
       const nowIso = new Date().toISOString();
       await dbRepo.resetLoginFailures(user.id, nowIso);
 
+      const userStatus = user.status || 'approved';
+      if (userStatus === 'pending') {
+        await dbRepo.logSecurityEvent({
+          eventType: 'LOGIN_BLOCKED_PENDING',
+          usernameLower: user.username_lower,
+          ipAddress,
+        });
+        sendJson(req, res, 403, {
+          authenticated: false,
+          code: 'ACCOUNT_PENDING',
+          error:
+            'Tu cuenta aún está pendiente de aprobación por el administrador. Te dará acceso cuando acepte tu solicitud.',
+        });
+        return;
+      }
+
+      if (userStatus === 'rejected') {
+        await dbRepo.logSecurityEvent({
+          eventType: 'LOGIN_BLOCKED_REJECTED',
+          usernameLower: user.username_lower,
+          ipAddress,
+        });
+        sendJson(req, res, 403, {
+          authenticated: false,
+          code: 'ACCOUNT_REJECTED',
+          error: 'Tu solicitud de acceso ha sido rechazada por el administrador.',
+        });
+        return;
+      }
+
       // Issue a brand new session token (session rotation against session fixation)
       const rawToken = generateRandomToken(32);
       const tokenHash = sha256Hex(rawToken);
@@ -563,6 +683,9 @@ export async function handleAuthRequest(req, res, actionPath) {
         ipAddress,
       });
 
+      const pendingCount =
+        user.role === 'admin' ? await dbRepo.countPendingUsers() : 0;
+
       const updatedUser = { ...user, last_login_at: nowIso };
       sendJson(
         req,
@@ -571,11 +694,73 @@ export async function handleAuthRequest(req, res, actionPath) {
         {
           authenticated: true,
           user: formatUser(updatedUser),
+          pendingCount,
           csrfToken,
           dbMode: getDbMode(),
         },
         { 'Set-Cookie': buildSessionCookie(req, rawToken, SESSION_TTL_SECONDS) }
       );
+      return;
+    }
+
+    // ── POST /api/auth/admin/decision ───────────────────────────────────────
+    if (req.method === 'POST' && action === 'admin/decision') {
+      const resolved = await resolveSession(req);
+      if (!resolved || resolved.user.role !== 'admin' || (resolved.user.status || 'approved') !== 'approved') {
+        sendJson(req, res, 403, { error: 'Acceso restringido al administrador.' });
+        return;
+      }
+
+      const headerCsrf = String(req.headers['x-csrf-token'] || '');
+      if (!safeEqualString(headerCsrf, resolved.session.csrf_token)) {
+        await dbRepo.logSecurityEvent({
+          eventType: 'CSRF_TOKEN_MISMATCH',
+          usernameLower: resolved.user.username_lower,
+          ipAddress,
+          details: 'Action=admin/decision',
+        });
+        sendJson(req, res, 403, { error: 'Token CSRF inválido.' });
+        return;
+      }
+
+      const body = await readJsonBody(req);
+      const targetUserId = typeof body.targetUserId === 'string' ? body.targetUserId.trim() : '';
+      const decision = body.decision;
+
+      if (!targetUserId || targetUserId.length > 64 || (decision !== 'approved' && decision !== 'rejected')) {
+        sendJson(req, res, 400, { error: 'Parámetros de decisión inválidos.' });
+        return;
+      }
+
+      if (targetUserId === resolved.user.id) {
+        sendJson(req, res, 400, { error: 'No puedes cambiar tu propio estado de administrador.' });
+        return;
+      }
+
+      const targetUser = await dbRepo.findUserById(targetUserId);
+      if (!targetUser) {
+        sendJson(req, res, 404, { error: 'Usuario no encontrado.' });
+        return;
+      }
+
+      const updatedTarget = await dbRepo.updateUserStatus(targetUserId, decision);
+      if (decision === 'rejected') {
+        await dbRepo.deleteAllUserSessions(targetUserId);
+      }
+
+      await dbRepo.logSecurityEvent({
+        eventType: decision === 'approved' ? 'ADMIN_USER_APPROVED' : 'ADMIN_USER_REJECTED',
+        usernameLower: targetUser.username_lower,
+        ipAddress,
+        details: `ByAdmin=${resolved.user.username_lower}`,
+      });
+
+      const pendingCount = await dbRepo.countPendingUsers();
+      sendJson(req, res, 200, {
+        ok: true,
+        user: formatUser(updatedTarget),
+        pendingCount,
+      });
       return;
     }
 

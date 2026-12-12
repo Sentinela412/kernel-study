@@ -6,6 +6,7 @@ import { sound } from './utils/audio';
 import { Navbar, NavTab } from './components/Navbar';
 import { AuthScreen } from './components/AuthScreen';
 import { SecurityModal } from './components/SecurityModal';
+import { AdminApprovalPanel } from './components/AdminApprovalPanel';
 import { HeroSection } from './components/HeroSection';
 import { ExamCard } from './components/ExamCard';
 import { AsirSubjectCard } from './components/AsirSubjectCard';
@@ -50,6 +51,8 @@ export const App: React.FC = () => {
   const [isCreatorOpen, setIsCreatorOpen] = useState(false);
   const [isDeployGuideOpen, setIsDeployGuideOpen] = useState(false);
   const [isSecurityOpen, setIsSecurityOpen] = useState(false);
+  const [isAdminPanelOpen, setIsAdminPanelOpen] = useState(false);
+  const [adminPendingCount, setAdminPendingCount] = useState(0);
 
   // Search & Filtering
   const [searchQuery, setSearchQuery] = useState('');
@@ -65,6 +68,9 @@ export const App: React.FC = () => {
         setCurrentUser(res.user);
         setExams(storage.getExams());
         setStats(storage.getUserStats());
+        if (res.user.role === 'admin' && typeof res.pendingCount === 'number') {
+          setAdminPendingCount(res.pendingCount);
+        }
       } else {
         setAuthStatusCode(res.code);
         if (res.code === 'AUTH_SERVER_UNREACHABLE') {
@@ -77,6 +83,27 @@ export const App: React.FC = () => {
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (currentUser?.role !== 'admin') return;
+
+    const refreshPendingCount = async () => {
+      const res = await authService.checkSession();
+      if (
+        res.authenticated &&
+        res.user?.role === 'admin' &&
+        typeof res.pendingCount === 'number'
+      ) {
+        setAdminPendingCount(res.pendingCount);
+      }
+    };
+
+    const intervalId = window.setInterval(() => {
+      void refreshPendingCount();
+    }, 30_000);
+
+    return () => window.clearInterval(intervalId);
+  }, [currentUser?.role]);
 
   // Sync sound settings
   useEffect(() => {
@@ -181,7 +208,7 @@ export const App: React.FC = () => {
     setCurrentTab('explore');
   };
 
-  const handleAuthenticated = (user: AuthUser) => {
+  const handleAuthenticated = (user: AuthUser, pendingCount?: number) => {
     storage.setActiveUser(user.id);
     setCurrentUser(user);
     setExams(storage.getExams());
@@ -189,6 +216,9 @@ export const App: React.FC = () => {
     setActiveExam(null);
     setExamResult(null);
     setCurrentTab('explore');
+    if (user.role === 'admin' && typeof pendingCount === 'number') {
+      setAdminPendingCount(pendingCount);
+    }
   };
 
   const handleLogout = async () => {
@@ -296,6 +326,8 @@ export const App: React.FC = () => {
         currentUser={currentUser}
         onOpenSecurity={() => setIsSecurityOpen(true)}
         onLogout={handleLogout}
+        adminPendingCount={adminPendingCount}
+        onOpenAdminPanel={() => setIsAdminPanelOpen(true)}
       />
 
       {/* Main Content Area */}
@@ -482,6 +514,15 @@ export const App: React.FC = () => {
           user={currentUser}
           onClose={() => setIsSecurityOpen(false)}
           onLogoutAll={handleLogoutAll}
+        />
+      )}
+
+      {/* Admin Approval Panel (solo administradores) */}
+      {isAdminPanelOpen && currentUser && currentUser.role === 'admin' && (
+        <AdminApprovalPanel
+          open={isAdminPanelOpen}
+          onClose={() => setIsAdminPanelOpen(false)}
+          onPendingCountChange={setAdminPendingCount}
         />
       )}
     </div>

@@ -43,6 +43,7 @@ async function getSqlite() {
       email_lower TEXT NOT NULL UNIQUE,
       password_hash TEXT NOT NULL,
       role TEXT NOT NULL DEFAULT 'student',
+      status TEXT NOT NULL DEFAULT 'pending',
       failed_attempts INTEGER NOT NULL DEFAULT 0,
       locked_until TEXT NULL,
       created_at TEXT NOT NULL,
@@ -84,6 +85,17 @@ async function getSqlite() {
 
     CREATE INDEX IF NOT EXISTS idx_audit_created_at ON security_audit_logs (created_at DESC);
   `);
+
+  const userCols = db.prepare("PRAGMA table_info('users')").all();
+  if (!userCols.some((c) => c.name === 'status')) {
+    db.exec("ALTER TABLE users ADD COLUMN status TEXT NOT NULL DEFAULT 'pending'");
+    db.exec(`
+      UPDATE users
+      SET role = 'admin', status = 'approved'
+      WHERE id = (SELECT id FROM users ORDER BY created_at ASC LIMIT 1)
+    `);
+  }
+  db.exec('CREATE INDEX IF NOT EXISTS idx_users_status ON users (status)');
 
   sqliteInstance = db;
   return db;
@@ -187,14 +199,76 @@ export const dbRepo = {
     return rows?.[0] || null;
   },
 
-  async createUser({ id, username, usernameLower, email, emailLower, passwordHash, createdAt }) {
+  async countUsers() {
+    const mode = ensureConfigured();
+    if (mode === 'sqlite') {
+      const db = await getSqlite();
+      const row = db.prepare('SELECT COUNT(*) AS total FROM users').get();
+      return Number(row?.total || 0);
+    }
+
+    const rows = await supabaseFetch('users?select=id');
+    return Array.isArray(rows) ? rows.length : 0;
+  },
+
+  async countPendingUsers() {
+    const mode = ensureConfigured();
+    if (mode === 'sqlite') {
+      const db = await getSqlite();
+      const row = db.prepare("SELECT COUNT(*) AS total FROM users WHERE status = 'pending'").get();
+      return Number(row?.total || 0);
+    }
+
+    const rows = await supabaseFetch("users?select=id&status=eq.pending");
+    return Array.isArray(rows) ? rows.length : 0;
+  },
+
+  async listUsersForAdmin() {
+    const mode = ensureConfigured();
+    if (mode === 'sqlite') {
+      const db = await getSqlite();
+      return db
+        .prepare(
+          `SELECT id, username, email, role, status, failed_attempts, created_at, last_login_at
+           FROM users
+           ORDER BY CASE status WHEN 'pending' THEN 0 WHEN 'approved' THEN 1 ELSE 2 END, created_at DESC
+           LIMIT 200`
+        )
+        .all();
+    }
+
+    const rows = await supabaseFetch(
+      'users?select=id,username,email,role,status,failed_attempts,created_at,last_login_at&order=created_at.desc&limit=200'
+    );
+    const list = Array.isArray(rows) ? rows : [];
+    const rank = { pending: 0, approved: 1, rejected: 2 };
+    return list.sort((a, b) => (rank[a.status] ?? 3) - (rank[b.status] ?? 3));
+  },
+
+  async updateUserStatus(userId, status) {
+    const mode = ensureConfigured();
+    if (mode === 'sqlite') {
+      const db = await getSqlite();
+      db.prepare('UPDATE users SET status = ? WHERE id = ?').run(status, userId);
+      return this.findUserById(userId);
+    }
+
+    const rows = await supabaseFetch(`users?id=eq.${encodeURIComponent(userId)}`, {
+      method: 'PATCH',
+      headers: { Prefer: 'return=representation' },
+      body: { status },
+    });
+    return rows?.[0] || null;
+  },
+
+  async createUser({ id, username, usernameLower, email, emailLower, passwordHash, role = 'student', status = 'pending', createdAt }) {
     const mode = ensureConfigured();
     if (mode === 'sqlite') {
       const db = await getSqlite();
       db.prepare(
-        `INSERT INTO users (id, username, username_lower, email, email_lower, password_hash, role, failed_attempts, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, 'student', 0, ?)`
-      ).run(id, username, usernameLower, email, emailLower, passwordHash, createdAt);
+        `INSERT INTO users (id, username, username_lower, email, email_lower, password_hash, role, status, failed_attempts, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?)`
+      ).run(id, username, usernameLower, email, emailLower, passwordHash, role, status, createdAt);
       return this.findUserById(id);
     }
 
@@ -208,7 +282,8 @@ export const dbRepo = {
         email,
         email_lower: emailLower,
         password_hash: passwordHash,
-        role: 'student',
+        role,
+        status,
         failed_attempts: 0,
         created_at: createdAt,
       },

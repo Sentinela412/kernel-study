@@ -1,4 +1,10 @@
-import { AuthUser, SecurityStatus } from '../types';
+import {
+  AuthUser,
+  SecurityStatus,
+  PendingUser,
+  AdminUsersResponse,
+  AdminDecisionResult,
+} from '../types';
 
 export interface SessionResponse {
   authenticated: boolean;
@@ -7,6 +13,9 @@ export interface SessionResponse {
   dbMode?: string;
   code?: string;
   error?: string;
+  message?: string;
+  pendingApproval?: boolean;
+  pendingCount?: number;
   retryAfterSeconds?: number;
 }
 
@@ -141,6 +150,29 @@ export const authService = {
   async getSecurityStatus(): Promise<SecurityStatus | null> {
     const res = await requestJson<SecurityStatus & { error?: string }>('/api/auth/security-status');
     if (res._status !== 200) return null;
+    return res;
+  },
+
+  // ── Admin: listar usuarios (pendientes, aprobados, rechazados) ─────────────
+  async listUsersForAdmin(): Promise<AdminUsersResponse> {
+    const res = await requestJson<AdminUsersResponse & { error?: string }>('/api/auth/admin/users', {
+      method: 'GET',
+      includeCsrf: true,
+    });
+    if (res._status !== 200 || !Array.isArray(res.users) || typeof res.pendingCount !== 'number') {
+      throw new Error(res.error || 'No se pudieron cargar las solicitudes de acceso.');
+    }
+
+    return { users: res.users, pendingCount: res.pendingCount };
+  },
+
+  // ── Admin: aprobar o rechazar un usuario ───────────────────────────────────
+  async adminDecision(targetUserId: string, decision: 'approved' | 'rejected'): Promise<AdminDecisionResult> {
+    const res = await requestJson<AdminDecisionResult>('/api/auth/admin/decision', {
+      method: 'POST',
+      body: { targetUserId, decision },
+      includeCsrf: true,
+    });
     return res;
   },
 };

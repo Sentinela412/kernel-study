@@ -10,7 +10,8 @@ import {
   PlusCircle, 
   BookOpen,
   LogOut,
-  ShieldCheck
+  ShieldCheck,
+  Clock
 } from 'lucide-react';
 import { sound } from '../utils/audio';
 import { AuthUser } from '../types';
@@ -27,6 +28,8 @@ interface NavbarProps {
   currentUser?: AuthUser | null;
   onOpenSecurity?: () => void;
   onLogout?: () => void;
+  adminPendingCount?: number;
+  onOpenAdminPanel?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -39,6 +42,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   currentUser,
   onOpenSecurity,
   onLogout,
+  adminPendingCount,
+  onOpenAdminPanel,
 }) => {
   return (
     <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-[#090814]/85 border-b border-purple-900/30">
@@ -136,6 +141,28 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                 <span className="max-w-[90px] sm:max-w-[140px] truncate">{currentUser.username}</span>
               </button>
+
+              {/* Admin: solicitudes de acceso pendientes */}
+              {currentUser?.role === 'admin' && (
+                <button
+                  onClick={() => { sound.playClick(); onOpenAdminPanel?.(); }}
+                  title={
+                    adminPendingCount
+                      ? `Tienes ${adminPendingCount} solicitud(es) de acceso pendiente(s)`
+                      : 'Revisar solicitudes de acceso'
+                  }
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 transition-colors"
+                >
+                  <Clock className="w-3.5 h-3.5" />
+                  <span className="max-w-[110px] truncate">Solicitudes de acceso</span>
+                  {adminPendingCount !== undefined && adminPendingCount > 0 && (
+                    <span className="px-1.5 py-0.5 rounded-full text-xs font-bold bg-amber-500 text-black">
+                      {adminPendingCount}
+                    </span>
+                  )}
+                </button>
+              )}
+
               <button
                 onClick={() => { sound.playClick(); onLogout?.(); }}
                 title="Cerrar sesión"

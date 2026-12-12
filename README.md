@@ -59,6 +59,16 @@ npm run build
 ```
 Los archivos finales listos para publicar se generarán en la carpeta `dist/`.
 
+### Probar el registro con aprobación del administrador
+
+1. Inicia la aplicación con `npm run dev` y usa la URL local que muestra Vite.
+2. Si la base de datos local está vacía, regístrate primero en una ventana normal: esa primera cuenta se crea como administrador.
+3. Abre esa misma URL en una ventana de incógnito y registra una segunda cuenta. Quedará pendiente y no podrá iniciar sesión hasta que la apruebes.
+4. En la ventana del administrador, abre **Solicitudes de acceso** en la barra superior y pulsa **Aprobar** o **Rechazar**. El contador se actualiza automáticamente aproximadamente cada 30 segundos.
+5. Si apruebas la cuenta, vuelve a la ventana de incógnito e inicia sesión con ella.
+
+En local, las cuentas se guardan en `server/data/kernel_study.db` (SQLite). Esa base de datos es independiente de la de Supabase que pueda usar la versión publicada; para probar cuentas de producción, usa la URL publicada en ambas ventanas.
+
 ---
 
 ## 🌐 Cómo Alojar la Aplicación Gratis

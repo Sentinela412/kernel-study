@@ -18,7 +18,7 @@ import { sound } from '../utils/audio';
 import { TheaLogo } from './TheaLogo';
 
 interface AuthScreenProps {
-  onAuthenticated: (user: AuthUser) => void;
+  onAuthenticated: (user: AuthUser, pendingCount?: number) => void;
   dbStatusCode?: string;
   initialWarning?: string;
 }
@@ -38,6 +38,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(initialWarning || null);
+  const [infoMessage, setInfoMessage] = useState<string | null>(null);
   const [lockSeconds, setLockSeconds] = useState(0);
 
   useEffect(() => {
@@ -54,6 +55,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
     sound.playClick();
     setMode(nextMode);
     setError(null);
+    setInfoMessage(null);
     setPassword('');
     setConfirmPassword('');
   };
@@ -63,6 +65,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
     if (isSubmitting || lockSeconds > 0) return;
 
     setError(null);
+    setInfoMessage(null);
 
     if (mode === 'register') {
       if (!passwordCheck.isValid) {
@@ -86,7 +89,27 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
       if (result.authenticated && result.user) {
         sound.playCorrect();
-        onAuthenticated(result.user);
+        onAuthenticated(result.user, result.pendingCount);
+        return;
+      }
+
+      // Registro exitoso pero cuenta pendiente de aprobación del administrador
+      if (result.pendingApproval === true) {
+        sound.playCorrect();
+        setInfoMessage(
+          result.message ||
+          'Cuenta creada correctamente. Está pendiente de aprobación por el administrador. Podrás iniciar sesión cuando sea aceptada.'
+        );
+        // Cambiar al modo login para que el usuario pueda intentar entrar y ver el estado
+        setMode('login');
+        setIdentifier(username);
+        setPassword('');
+        return;
+      }
+
+      // Cuenta bloqueada: pendiente o rechazada por el administrador
+      if (result.code === 'ACCOUNT_PENDING' || result.code === 'ACCOUNT_REJECTED') {
+        setError(result.error || 'Tu cuenta no está autorizada para iniciar sesión.');
         return;
       }
 
@@ -301,6 +324,14 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
               </>
             )}
 
+            {infoMessage && (
+              <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-500/35 text-xs text-amber-200 flex items-start gap-2 mb-3">
+                <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-medium text-amber-300">{infoMessage}</p>
+                </div>
+              </div>
+            )}
             {error && (
               <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/35 text-xs text-rose-200 flex items-start gap-2">
                 <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
