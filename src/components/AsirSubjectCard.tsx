@@ -40,6 +40,12 @@ import {
   IAW_UD7_PRACTICE_TEST_3_QUESTIONS,
   IAW_UD7_PRACTICE_TEST_4_QUESTIONS,
 } from '../data/iawUd7PracticeQuestions';
+import {
+  IAW_UD6_PRACTICE_TEST_1_QUESTIONS,
+  IAW_UD6_PRACTICE_TEST_2_QUESTIONS,
+  IAW_UD6_PRACTICE_TEST_3_QUESTIONS,
+  IAW_UD6_PRACTICE_TEST_4_QUESTIONS,
+} from '../data/iawUd6PracticeQuestions';
 import { OS_UD123_EVALUABLE_TEST_2_QUESTIONS } from '../data/osUd123EvaluableTest2Questions';
 import { OS_UD456_EVALUABLE_TEST_2_QUESTIONS } from '../data/osUd456EvaluableTest2Questions';
 import { OS_UD78_EVALUABLE_TEST_2_QUESTIONS } from '../data/osUd78EvaluableTest2Questions';
@@ -671,18 +677,22 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
     onStartExam(subExam, 'smart_study');
   };
 
-  const handleIawUd6TestSelect = (testNum: 1 | 2 | 3) => {
+  const handleIawUd6TestSelect = (testNum: 1 | 2 | 3 | 4) => {
     sound.playClick();
     setModalStep('closed');
 
-    const categoryKey = `iaw-ud6-test${testNum}`;
-    const filtered = exam.questions.filter((q) => q.category === categoryKey);
+    const questionBanks = {
+      1: IAW_UD6_PRACTICE_TEST_1_QUESTIONS,
+      2: IAW_UD6_PRACTICE_TEST_2_QUESTIONS,
+      3: IAW_UD6_PRACTICE_TEST_3_QUESTIONS,
+      4: IAW_UD6_PRACTICE_TEST_4_QUESTIONS,
+    };
 
     const subExam: Exam = {
       ...exam,
       id: `${exam.id}-smart-ud6-t${testNum}`,
       title: `${exam.title.split(' - ')[1] ?? exam.title} · UD6 - Ponte a prueba ${testNum}`,
-      questions: filtered.length > 0 ? filtered : exam.questions,
+      questions: questionBanks[testNum],
       timeLimitMinutes: 0,
     };
 
@@ -2244,7 +2254,7 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
       {/* ── MODAL PASO 5 (Específico para Implantación de aplicaciones web UD6): Ponte a prueba 1, 2 y 3 ── */}
       {modalStep === 'iaw-ud6-nested' && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-lg bg-[#071355] border-2 border-[#c8f53c]/40 rounded-3xl p-6 sm:p-8 shadow-2xl relative animate-fadeIn text-slate-100">
+          <div className="w-full max-w-lg max-h-[90vh] flex flex-col bg-[#071355] border-2 border-[#c8f53c]/40 rounded-3xl p-6 sm:p-8 shadow-2xl relative animate-fadeIn text-slate-100">
             {/* Botón cerrar */}
             <button
               onClick={closeModal}
@@ -2254,7 +2264,7 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
             </button>
 
             {/* Cabecera */}
-            <div className="mb-6">
+            <div className="mb-5 flex-shrink-0">
               <button
                 onClick={() => { sound.playClick(); setModalStep('iaw-smart-study'); }}
                 className="text-xs text-[#c8f53c] hover:underline mb-2 flex items-center gap-1 opacity-80 hover:opacity-100"
@@ -2267,12 +2277,12 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
                 UD6. ¡Ponte a prueba!
               </p>
               <p className="text-xs text-slate-300 mt-1">
-                Selecciona cuál de las tres pruebas deseas realizar:
+                Selecciona cuál de las cuatro pruebas deseas realizar:
               </p>
             </div>
 
             {/* Opciones: Ponte a prueba 1, 2 y 3 */}
-            <div className="space-y-3">
+            <div className="space-y-3 overflow-y-auto pr-1.5">
               {/* Ponte a prueba 1 */}
               <button
                 onClick={() => handleIawUd6TestSelect(1)}
@@ -2284,7 +2294,7 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
                   </div>
                   <div>
                     <h4 className="font-bold text-sm sm:text-base">Ponte a prueba 1</h4>
-                    <p className="text-xs opacity-80">10 preguntas · Acceso a datos, consultas y MySQLi</p>
+                    <p className="text-xs opacity-80">10 preguntas · Sesiones, errores, seguridad y acceso a datos</p>
                   </div>
                 </div>
                 <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
@@ -2301,7 +2311,7 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
                   </div>
                   <div>
                     <h4 className="font-bold text-sm sm:text-base">Ponte a prueba 2</h4>
-                    <p className="text-xs opacity-80">10 preguntas · Sentencias preparadas y seguridad</p>
+                    <p className="text-xs opacity-80">10 preguntas · PHP, consultas MySQL y creación de bases de datos</p>
                   </div>
                 </div>
                 <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
@@ -2318,7 +2328,24 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
                   </div>
                   <div>
                     <h4 className="font-bold text-sm sm:text-base">Ponte a prueba 3</h4>
-                    <p className="text-xs opacity-80">10 preguntas · Scripting, sesiones y administración</p>
+                    <p className="text-xs opacity-80">10 preguntas · Validación, seguridad y acceso a datos</p>
+                  </div>
+                </div>
+                <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+              </button>
+
+              {/* Ponte a prueba 4 */}
+              <button
+                onClick={() => handleIawUd6TestSelect(4)}
+                className="w-full p-4 rounded-2xl bg-white/10 hover:bg-[#c8f53c] text-white hover:text-[#001779] border border-white/10 hover:border-transparent transition-all duration-200 flex items-center justify-between group"
+              >
+                <div className="flex items-center gap-3.5 text-left">
+                  <div className="p-3 rounded-xl bg-teal-500/20 group-hover:bg-[#001779]/20 text-[#c8f53c] group-hover:text-[#001779] transition-colors">
+                    <Brain className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-sm sm:text-base">Ponte a prueba 4</h4>
+                    <p className="text-xs opacity-80">10 preguntas · Rendimiento, MySQLi y seguridad</p>
                   </div>
                 </div>
                 <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
