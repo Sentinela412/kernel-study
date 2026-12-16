@@ -2154,10 +2154,7 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
                 <button
                   key={u.num}
                   onClick={() => {
-                    if (u.num === 3) {
-                      sound.playClick();
-                      setModalStep('iaw-ud3-nested');
-                    } else if (u.num === 4) {
+                    if (u.num === 4) {
                       sound.playClick();
                       setModalStep('hw-ud4-nested');
                     } else {
@@ -2306,7 +2303,10 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
                 <button
                   key={u.num}
                   onClick={() => {
-                    if (u.num === 4) {
+                    if (u.num === 3) {
+                      sound.playClick();
+                      setModalStep('iaw-ud3-nested');
+                    } else if (u.num === 4) {
                       sound.playClick();
                       setModalStep('iaw-ud4-nested');
                     } else if (u.num === 5) {
