@@ -4,6 +4,13 @@ import { Play, Brain, X, ChevronRight, Award, Clock, BookOpen, GraduationCap, Fi
 import { sound } from '../utils/audio';
 import { HARDWARE_UD2_UD3_QUESTIONS, HARDWARE_UD4_UD5_QUESTIONS } from '../data/hardwareEvaluableQuestions';
 import {
+  HARDWARE_UD1_PRACTICE_TEST_1_QUESTIONS,
+  HARDWARE_UD1_PRACTICE_TEST_2_QUESTIONS,
+  HARDWARE_UD1_PRACTICE_TEST_3_QUESTIONS,
+  HARDWARE_UD1_PRACTICE_TEST_4_QUESTIONS,
+  HARDWARE_UD1_PRACTICE_TEST_5_QUESTIONS,
+} from '../data/hardwareUd1PracticeQuestions';
+import {
   IAW_UD1_UD2_UD3_QUESTIONS,
   IAW_UD4_UD5_QUESTIONS,
   IAW_UD6_UD7_QUESTIONS,
@@ -231,7 +238,7 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
   onStartExam,
 }) => {
   // 'closed' | 'mode-select' | 'exam-submode' | 'gbd-nested' | 'gbd-ud456-nested' | 'gbd-smart-study' | 'gbd-ud7-nested' | 'gbd-ud8-nested' | 'hw-smart-study' | 'hw-ud4-nested' | 'iaw-smart-study' | 'iaw-ud6-nested' | 'os-smart-study' | 'os-ud1-nested' | 'os-ud2-nested'
-  const [modalStep, setModalStep] = useState<'closed' | 'mode-select' | 'exam-submode' | 'gbd-nested' | 'gbd-ud456-nested' | 'gbd-ud78-nested' | 'gbd-final-nested' | 'iaw-final-nested' | 'iaw-ud123-nested' | 'iaw-ud45-nested' | 'hw-ud23-nested' | 'hw-ud45-nested' | 'hw-final-nested' | 'os-ud123-nested' | 'os-ud456-nested' | 'os-ud78-nested' | 'gbd-smart-study' | 'gbd-ud7-nested' | 'gbd-ud8-nested' | 'hw-smart-study' | 'hw-ud4-nested' | 'iaw-smart-study' | 'iaw-ud1-nested' | 'iaw-ud2-nested' | 'iaw-ud3-nested' | 'iaw-ud4-nested' | 'iaw-ud5-nested' | 'iaw-ud6-nested' | 'iaw-ud7-nested' | 'os-smart-study' | 'os-ud1-nested' | 'os-ud2-nested' | 'os-ud3-nested' | 'os-ud4-nested' | 'os-ud5-nested' | 'os-ud6-nested' | 'os-ud7-nested' | 'os-ud8-nested' | 'os-final-nested'>('closed');
+  const [modalStep, setModalStep] = useState<'closed' | 'mode-select' | 'exam-submode' | 'gbd-nested' | 'gbd-ud456-nested' | 'gbd-ud78-nested' | 'gbd-final-nested' | 'iaw-final-nested' | 'iaw-ud123-nested' | 'iaw-ud45-nested' | 'hw-ud23-nested' | 'hw-ud45-nested' | 'hw-final-nested' | 'os-ud123-nested' | 'os-ud456-nested' | 'os-ud78-nested' | 'gbd-smart-study' | 'gbd-ud7-nested' | 'gbd-ud8-nested' | 'hw-smart-study' | 'hw-ud1-nested' | 'hw-ud4-nested' | 'iaw-smart-study' | 'iaw-ud1-nested' | 'iaw-ud2-nested' | 'iaw-ud3-nested' | 'iaw-ud4-nested' | 'iaw-ud5-nested' | 'iaw-ud6-nested' | 'iaw-ud7-nested' | 'os-smart-study' | 'os-ud1-nested' | 'os-ud2-nested' | 'os-ud3-nested' | 'os-ud4-nested' | 'os-ud5-nested' | 'os-ud6-nested' | 'os-ud7-nested' | 'os-ud8-nested' | 'os-final-nested'>('closed');
 
   const isHardware = exam.id === 'asir-hardware';
   const isBasesDatos = exam.id === 'asir-bases-datos';
@@ -708,6 +715,28 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
       id: `${exam.id}-smart-ud${udNumber}`,
       title: `${exam.title.split(' - ')[1] ?? exam.title} · UD${udNumber}. ¡Ponte a prueba!`,
       questions: filtered.length > 0 ? filtered : exam.questions,
+      timeLimitMinutes: 0,
+    };
+
+    onStartExam(subExam, 'smart_study');
+  };
+
+  const handleHwUd1TestSelect = (testNum: 1 | 2 | 3 | 4 | 5) => {
+    sound.playClick();
+    setModalStep('closed');
+
+    const questionBanks = {
+      1: HARDWARE_UD1_PRACTICE_TEST_1_QUESTIONS,
+      2: HARDWARE_UD1_PRACTICE_TEST_2_QUESTIONS,
+      3: HARDWARE_UD1_PRACTICE_TEST_3_QUESTIONS,
+      4: HARDWARE_UD1_PRACTICE_TEST_4_QUESTIONS,
+      5: HARDWARE_UD1_PRACTICE_TEST_5_QUESTIONS,
+    };
+    const subExam: Exam = {
+      ...exam,
+      id: `${exam.id}-smart-ud1-t${testNum}`,
+      title: `${exam.title.split(' - ')[1] ?? exam.title} · UD1 - Ponte a prueba ${testNum}`,
+      questions: questionBanks[testNum],
       timeLimitMinutes: 0,
     };
 
@@ -2414,7 +2443,10 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
                 <button
                   key={u.num}
                   onClick={() => {
-                    if (u.num === 4) {
+                    if (u.num === 1) {
+                      sound.playClick();
+                      setModalStep('hw-ud1-nested');
+                    } else if (u.num === 4) {
                       sound.playClick();
                       setModalStep('hw-ud4-nested');
                     } else {
@@ -2430,6 +2462,58 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
                     <div>
                       <h4 className="font-bold text-sm sm:text-base">{u.label}</h4>
                       <p className="text-xs opacity-80">{u.desc}</p>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── MODAL PASO (Específico para Fundamentos de hardware UD1): Ponte a prueba 1-5 ── */}
+      {modalStep === 'hw-ud1-nested' && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-lg bg-[#071355] border-2 border-[#c8f53c]/40 rounded-3xl p-6 sm:p-8 shadow-2xl relative animate-fadeIn text-slate-100">
+            <button
+              onClick={closeModal}
+              className="absolute top-5 right-5 p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="mb-6">
+              <button
+                onClick={() => { sound.playClick(); setModalStep('hw-smart-study'); }}
+                className="text-xs text-[#c8f53c] hover:underline mb-2 flex items-center gap-1 opacity-80 hover:opacity-100"
+              >
+                ← Volver
+              </button>
+              <span className="text-xs font-black uppercase tracking-wider text-[#c8f53c]">{code}</span>
+              <h3 className="text-2xl font-black text-white leading-tight mt-1">{name}</h3>
+              <p className="text-sm font-bold text-[#c8f53c] mt-1">
+                UD1. ¡Ponte a prueba!
+              </p>
+              <p className="text-xs text-slate-300 mt-1">
+                Selecciona cuál de las cinco pruebas deseas realizar:
+              </p>
+            </div>
+
+            <div className="space-y-2.5 overflow-y-auto max-h-[55vh] pr-1.5">
+              {([1, 2, 3, 4, 5] as const).map((testNum) => (
+                <button
+                  key={testNum}
+                  onClick={() => handleHwUd1TestSelect(testNum)}
+                  className="w-full p-3.5 rounded-2xl bg-white/10 hover:bg-[#c8f53c] text-white hover:text-[#001779] border border-white/10 hover:border-transparent transition-all duration-200 flex items-center justify-between group"
+                >
+                  <div className="flex items-center gap-3.5 text-left">
+                    <div className="p-2.5 rounded-xl bg-blue-500/20 group-hover:bg-[#001779]/20 text-[#c8f53c] group-hover:text-[#001779] transition-colors">
+                      <Brain className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-sm sm:text-base">Ponte a prueba {testNum}</h4>
+                      <p className="text-xs opacity-80">10 preguntas</p>
                     </div>
                   </div>
                   <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
