@@ -1,0 +1,66 @@
+import { Question } from '../types';
+
+export const HARDWARE_UD2_PRACTICE_TEST_1_QUESTIONS: Question[] = [
+  { id: 'hardware-ud2-practice-test1-1', text: '¿Qué herramienta de gestión de configuraciones utiliza habitualmente un enfoque sin agentes y archivos YAML?', options: ['Wireshark', 'Nagios', 'Ansible', 'Zabbix'], correctIndex: 2 },
+  { id: 'hardware-ud2-practice-test1-2', text: '¿Qué herramienta gratuita es utilizada para la edición de imágenes?', options: ['Inkscape', 'PowerPoint', 'Photoshop', 'Prezi'], correctIndex: 0 },
+  { id: 'hardware-ud2-practice-test1-3', text: '¿Qué herramienta evalúa principalmente el rendimiento de la CPU mediante tareas de renderizado?', options: ['MemTest86', 'CrystalDiskMark', 'Cinebench', 'FurMark'], correctIndex: 2 },
+  { id: 'hardware-ud2-practice-test1-4', text: '¿Qué utilidad resulta más adecuada para liberar espacio eliminando archivos temporales y residuos de instalaciones?', options: ['Un gestor de contraseñas', 'Una herramienta de limpieza y mantenimiento del sistema', 'Un editor de vídeo', 'Un cliente de correo'], correctIndex: 1 },
+  { id: 'hardware-ud2-practice-test1-5', text: '¿Qué característica diferencia una aplicación portable de una aplicación instalada de forma tradicional?', options: ['Puede ejecutarse sin instalación completa y suele dejar menos cambios persistentes en el sistema', 'Siempre requiere reiniciar la BIOS', 'Necesita cambiar la placa base', 'Solo funciona en sistemas sin red'], correctIndex: 0 },
+  { id: 'hardware-ud2-practice-test1-6', text: '¿Qué herramienta es utilizada para la creación de sistemas de archivos en Linux?', options: ['sfdisk', 'fdisk', 'mkfs', 'cfdisk'], correctIndex: 2 },
+  { id: 'hardware-ud2-practice-test1-7', text: '¿Qué herramienta está orientada a recuperar contraseñas almacenadas por navegadores web?', options: ['BrowserPasswordDecryptor', 'LastPass', 'KeePass', '1Password'], correctIndex: 0 },
+  { id: 'hardware-ud2-practice-test1-8', text: '¿Qué herramienta es utilizada para la recuperación de claves de acceso de redes inalámbricas?', options: ['WirelessKeyDump', 'Reaver', 'Wireshark', 'Aircrack-ng'], correctIndex: 0 },
+  { id: 'hardware-ud2-practice-test1-9', text: '¿Qué tipo de licencia conviene revisar antes de desplegar un programa en varios equipos de una empresa?', options: ['La resolución máxima de pantalla', 'La licencia de uso y sus condiciones de instalación, copia y distribución', 'El tipo de ratón conectado', 'El idioma del manual impreso'], correctIndex: 1 },
+  { id: 'hardware-ud2-practice-test1-10', text: '¿Qué herramienta es utilizada para la monitorización de redes?', options: ['Chef', 'Puppet', 'Nagios', 'Ansible'], correctIndex: 2 },
+];
+
+export const HARDWARE_UD2_PRACTICE_TEST_2_QUESTIONS: Question[] = [
+  { id: 'hardware-ud2-practice-test2-1', text: '¿Qué herramienta está específicamente orientada a recuperar archivos borrados en Windows, incluso después de vaciar la papelera?', options: ['Administrador de discos', 'Recuva', 'Desfragmentador de disco', 'Programador de tareas'], correctIndex: 1 },
+  { id: 'hardware-ud2-practice-test2-2', text: '¿Qué herramienta o servicio sería propio de una gestión segura de contraseñas corporativas?', options: ['Un editor de iconos', 'Un gestor de contraseñas con cifrado y control de acceso', 'Un reproductor multimedia', 'Un compresor de imágenes sin cifrado'], correctIndex: 1 },
+  { id: 'hardware-ud2-practice-test2-3', text: '¿Qué herramienta está específicamente orientada a crear y grabar imágenes ISO?', options: ['WinZip', 'Wireshark', 'ImgBurn', 'GIMP'], correctIndex: 2 },
+  { id: 'hardware-ud2-practice-test2-4', text: '¿Cuál es una ventaja clave de la virtualización en la evaluación de aplicaciones?', options: ['Mayor consumo de recursos', 'Menor seguridad', 'Aislamiento de fallos', 'Reducción de costes'], correctIndex: 2 },
+  { id: 'hardware-ud2-practice-test2-5', text: '¿Qué protocolo es utilizado por los navegadores web para transferir y renderizar páginas web?', options: ['SMTP', 'POP3', 'FTP', 'HTTP'], correctIndex: 3 },
+  { id: 'hardware-ud2-practice-test2-6', text: '¿Qué herramienta nativa de Windows muestra en detalle el uso de CPU, memoria, disco y red?', options: ['Monitor de recursos', 'Programador de tareas', 'Visor de eventos', 'Administrador de dispositivos'], correctIndex: 0 },
+  { id: 'hardware-ud2-practice-test2-7', text: '¿Qué herramienta es utilizada para la gestión de discos ópticos dañados?', options: ['IsoBuster', 'PhotoRec', 'Recuva', 'TestDisk'], correctIndex: 0 },
+  { id: 'hardware-ud2-practice-test2-8', text: '¿Qué es VPN?', options: ['Suite ofimática', 'Red privada virtual', 'Herramienta de monitoreo', 'Antivirus'], correctIndex: 1 },
+  { id: 'hardware-ud2-practice-test2-9', text: '¿Qué técnica de compresión es comúnmente utilizada en la administración de archivos?', options: ['Algoritmo de Prim', 'Algoritmo de Dijkstra', 'Algoritmo de Kruskal', 'Codificación Huffman'], correctIndex: 3 },
+  { id: 'hardware-ud2-practice-test2-10', text: '¿En qué consiste Kanban?', options: ['Es una metodología ágil estructurada en sprints', 'Es la metodología de análisis de los requisitos', 'Es una herramienta de evaluación del rendimiento de la CPU', 'Es una metodología ágil que consiste en un tablero visual que muestra el flujo de trabajo'], correctIndex: 3 },
+];
+
+export const HARDWARE_UD2_PRACTICE_TEST_3_QUESTIONS: Question[] = [
+  { id: 'hardware-ud2-practice-test3-1', text: '¿Qué herramienta es utilizada para la evaluación del rendimiento de la GPU?', options: ['3DMark', 'Cinebench', 'Geekbench', 'CrystalDiskMark'], correctIndex: 0 },
+  { id: 'hardware-ud2-practice-test3-2', text: '¿Qué herramienta permite la gestión de discos en Windows?', options: ['Disk Cleanup', 'Administración de discos', 'Task Scheduler', 'Disk Defragmenter'], correctIndex: 1 },
+  { id: 'hardware-ud2-practice-test3-3', text: '¿Qué plataforma permite orquestar, escalar y administrar despliegues de aplicaciones en contenedores?', options: ['Kubernetes', 'Telnet', 'Wireshark', 'Dockerfile'], correctIndex: 0 },
+  { id: 'hardware-ud2-practice-test3-4', text: '¿Qué ventaja aporta probar una aplicación en una máquina virtual antes de instalarla en el equipo real?', options: ['Impide medir el rendimiento de la aplicación', 'Evita cualquier uso de almacenamiento', 'Permite aislar fallos y revertir cambios sin comprometer el sistema principal', 'Elimina la necesidad de licencias'], correctIndex: 2 },
+  { id: 'hardware-ud2-practice-test3-5', text: '¿Qué herramienta de gestión de configuraciones utiliza recetas y libros de recetas para automatizar infraestructuras?', options: ['Nagios', 'Chef', 'Zabbix', 'Wireshark'], correctIndex: 1 },
+  { id: 'hardware-ud2-practice-test3-6', text: '¿Qué es un códec en el contexto de multimedia?', options: ['Compresor/descompresor', 'Reproductor de audio', 'Editor de vídeo', 'Codificador/decodificador'], correctIndex: 3 },
+  { id: 'hardware-ud2-practice-test3-7', text: '¿Qué tipo de software es Microsoft Office?', options: ['Sistema operativo', 'Antivirus', 'Entorno de desarrollo', 'Suite ofimática'], correctIndex: 3 },
+  { id: 'hardware-ud2-practice-test3-8', text: '¿Qué riesgo se reduce manteniendo actualizado un antivirus?', options: ['El desgaste físico de la carcasa', 'La incompatibilidad de un teclado mecánico', 'La detección tardía de malware nuevo o variantes recientes', 'La pérdida de resolución del monitor'], correctIndex: 2 },
+  { id: 'hardware-ud2-practice-test3-9', text: '¿Qué tipo de software se utiliza principalmente para crear, compilar o depurar programas?', options: ['Software de programación', 'Software de entretenimiento', 'Software de recuperación de particiones', 'Software ofimático'], correctIndex: 0 },
+  { id: 'hardware-ud2-practice-test3-10', text: 'Antes de instalar una aplicación crítica en producción, ¿qué criterio debe evaluarse junto con los requisitos de hardware?', options: ['El color de la interfaz gráfica', 'La marca del teclado del usuario', 'La compatibilidad con el sistema operativo y con las aplicaciones existentes', 'El número de iconos del escritorio'], correctIndex: 2 },
+];
+
+export const HARDWARE_UD2_PRACTICE_TEST_4_QUESTIONS: Question[] = [
+  { id: 'hardware-ud2-practice-test4-1', text: '¿Qué tipo de herramienta es ClamAV?', options: ['Firewall', 'Administración de discos ópticos', 'Codec', 'Antivirus'], correctIndex: 3 },
+  { id: 'hardware-ud2-practice-test4-2', text: '¿Qué debe incluir una comparación técnica entre dos aplicaciones candidatas?', options: ['Solo el logotipo de la aplicación', 'La antigüedad del ordenador del técnico', 'Solo el número de colores del icono', 'Funcionalidad, rendimiento, requisitos, licencia, soporte y compatibilidad'], correctIndex: 3 },
+  { id: 'hardware-ud2-practice-test4-3', text: '¿Qué herramienta es utilizada para la detección de intrusiones en redes?', options: ['Nessus', 'Wireshark', 'Metasploit', 'Snort'], correctIndex: 3 },
+  { id: 'hardware-ud2-practice-test4-4', text: '¿Qué herramienta es utilizada para la detección y eliminación de spyware?', options: ['Firewall', 'IDS', 'Antiespías', 'Antivirus'], correctIndex: 2 },
+  { id: 'hardware-ud2-practice-test4-5', text: '¿Qué herramienta es esencial para la recuperación de particiones borradas?', options: ['Daemon Tools', 'WinRAR', 'TestDisk', 'Virtual CloneDrive'], correctIndex: 2 },
+  { id: 'hardware-ud2-practice-test4-6', text: '¿Qué herramienta es utilizada para la evaluación del rendimiento de la memoria RAM?', options: ['Telnet', 'Geekbench', 'MemTest86', 'CrystalDiskMark'], correctIndex: 2 },
+  { id: 'hardware-ud2-practice-test4-7', text: '¿Qué metodología se destaca por su capacidad de adaptarse rápidamente a los cambios en el desarrollo de software?', options: ['V-Model', 'Waterfall', 'Spiral', 'Metodologías ágiles'], correctIndex: 3 },
+  { id: 'hardware-ud2-practice-test4-8', text: '¿Qué herramienta permite la administración remota de sistemas en Windows?', options: ['SSH', 'Telnet', 'Remote Desktop Protocol (RDP)', 'VNC'], correctIndex: 2 },
+  { id: 'hardware-ud2-practice-test4-9', text: '¿Qué utilidad se emplea para crear o manipular particiones en un sistema Linux?', options: ['Un navegador web', 'fdisk, parted o herramientas equivalentes de particionado', 'Paint', 'PowerPoint'], correctIndex: 1 },
+  { id: 'hardware-ud2-practice-test4-10', text: '¿Qué herramienta permite comparar el rendimiento general de la CPU mediante pruebas de uno y varios núcleos?', options: ['MemTest86', 'FurMark', 'CrystalDiskMark', 'Geekbench'], correctIndex: 3 },
+];
+
+export const HARDWARE_UD2_PRACTICE_TEST_5_QUESTIONS: Question[] = [
+  { id: 'hardware-ud2-practice-test5-1', text: '¿Qué herramienta nativa de Windows muestra en detalle el uso de CPU, memoria, disco y red?', options: ['Programador de tareas', 'Monitor de recursos', 'Visor de eventos', 'Administrador de dispositivos'], correctIndex: 1 },
+  { id: 'hardware-ud2-practice-test5-2', text: '¿Qué tipo de software se utiliza principalmente para crear, compilar o depurar programas?', options: ['Software de entretenimiento', 'Software ofimático', 'Software de programación', 'Software de recuperación de particiones'], correctIndex: 2 },
+  { id: 'hardware-ud2-practice-test5-3', text: '¿Qué herramienta es utilizada para la monitorización de redes?', options: ['Nagios', 'Chef', 'Puppet', 'Ansible'], correctIndex: 0 },
+  { id: 'hardware-ud2-practice-test5-4', text: '¿Qué herramienta es utilizada para la gestión de discos ópticos dañados?', options: ['PhotoRec', 'TestDisk', 'Recuva', 'IsoBuster'], correctIndex: 3 },
+  { id: 'hardware-ud2-practice-test5-5', text: '¿Qué herramienta gratuita es utilizada para la edición de imágenes?', options: ['Inkscape', 'PowerPoint', 'Photoshop', 'Prezi'], correctIndex: 0 },
+  { id: 'hardware-ud2-practice-test5-6', text: '¿Qué tipo de licencia conviene revisar antes de desplegar un programa en varios equipos de una empresa?', options: ['El tipo de ratón conectado', 'La licencia de uso y sus condiciones de instalación, copia y distribución', 'La resolución máxima de pantalla', 'El idioma del manual impreso'], correctIndex: 1 },
+  { id: 'hardware-ud2-practice-test5-7', text: '¿Qué herramienta es utilizada para la detección y eliminación de spyware?', options: ['Antiespías', 'IDS', 'Firewall', 'Antivirus'], correctIndex: 0 },
+  { id: 'hardware-ud2-practice-test5-8', text: '¿Qué metodología se destaca por su capacidad de adaptarse rápidamente a los cambios en el desarrollo de software?', options: ['Spiral', 'V-Model', 'Waterfall', 'Metodologías ágiles'], correctIndex: 3 },
+  { id: 'hardware-ud2-practice-test5-9', text: 'Antes de instalar una aplicación crítica en producción, ¿qué criterio debe evaluarse junto con los requisitos de hardware?', options: ['La compatibilidad con el sistema operativo y con las aplicaciones existentes', 'La marca del teclado del usuario', 'El color de la interfaz gráfica', 'El número de iconos del escritorio'], correctIndex: 0 },
+  { id: 'hardware-ud2-practice-test5-10', text: '¿Qué técnica de compresión es comúnmente utilizada en la administración de archivos?', options: ['Algoritmo de Prim', 'Codificación Huffman', 'Algoritmo de Kruskal', 'Algoritmo de Dijkstra'], correctIndex: 1 },
+];
