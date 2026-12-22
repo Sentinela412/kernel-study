@@ -25,6 +25,14 @@ import {
   HARDWARE_UD3_PRACTICE_TEST_5_QUESTIONS,
 } from '../data/hardwareUd3PracticeQuestions';
 import {
+  HARDWARE_UD4_PRACTICE_TEST_1_QUESTIONS,
+  HARDWARE_UD4_PRACTICE_TEST_2_QUESTIONS,
+  HARDWARE_UD4_PRACTICE_TEST_3_QUESTIONS,
+  HARDWARE_UD4_PRACTICE_TEST_4_QUESTIONS,
+  HARDWARE_UD4_PRACTICE_TEST_5_QUESTIONS,
+  HARDWARE_UD4_PRACTICE_TEST_6_QUESTIONS,
+} from '../data/hardwareUd4PracticeQuestions';
+import {
   IAW_UD1_UD2_UD3_QUESTIONS,
   IAW_UD4_UD5_QUESTIONS,
   IAW_UD6_UD7_QUESTIONS,
@@ -801,18 +809,24 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
     onStartExam(subExam, 'smart_study');
   };
 
-  const handleHwUd4TestSelect = (testNum: 1 | 2 | 3) => {
+  const handleHwUd4TestSelect = (testNum: 1 | 2 | 3 | 4 | 5 | 6) => {
     sound.playClick();
     setModalStep('closed');
 
-    const categoryKey = `hw-ud4-test${testNum}`;
-    const filtered = exam.questions.filter((q) => q.category === categoryKey);
+    const questionBanks = {
+      1: HARDWARE_UD4_PRACTICE_TEST_1_QUESTIONS,
+      2: HARDWARE_UD4_PRACTICE_TEST_2_QUESTIONS,
+      3: HARDWARE_UD4_PRACTICE_TEST_3_QUESTIONS,
+      4: HARDWARE_UD4_PRACTICE_TEST_4_QUESTIONS,
+      5: HARDWARE_UD4_PRACTICE_TEST_5_QUESTIONS,
+      6: HARDWARE_UD4_PRACTICE_TEST_6_QUESTIONS,
+    };
 
     const subExam: Exam = {
       ...exam,
       id: `${exam.id}-smart-ud4-t${testNum}`,
       title: `${exam.title.split(' - ')[1] ?? exam.title} · UD4 - Ponte a prueba ${testNum}`,
-      questions: filtered.length > 0 ? filtered : exam.questions,
+      questions: questionBanks[testNum],
       timeLimitMinutes: 0,
     };
 
@@ -2692,11 +2706,10 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
         </div>
       )}
 
-      {/* ── MODAL PASO (Específico para Fundamentos de hardware UD4): Ponte a prueba 1, 2 y 3 ── */}
+      {/* ── MODAL PASO (Específico para Fundamentos de hardware UD4): Ponte a prueba 1-6 ── */}
       {modalStep === 'hw-ud4-nested' && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-lg bg-[#071355] border-2 border-[#c8f53c]/40 rounded-3xl p-6 sm:p-8 shadow-2xl relative animate-fadeIn text-slate-100">
-            {/* Botón cerrar */}
+          <div className="w-full max-w-lg max-h-[90vh] flex flex-col bg-[#071355] border-2 border-[#c8f53c]/40 rounded-3xl p-6 sm:p-8 shadow-2xl relative animate-fadeIn text-slate-100">
             <button
               onClick={closeModal}
               className="absolute top-5 right-5 p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10"
@@ -2704,8 +2717,7 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
               <X className="w-5 h-5" />
             </button>
 
-            {/* Cabecera */}
-            <div className="mb-6">
+            <div className="mb-4 flex-shrink-0">
               <button
                 onClick={() => { sound.playClick(); setModalStep('hw-smart-study'); }}
                 className="text-xs text-[#c8f53c] hover:underline mb-2 flex items-center gap-1 opacity-80 hover:opacity-100"
@@ -2718,62 +2730,29 @@ export const AsirSubjectCard: React.FC<AsirSubjectCardProps> = ({
                 UD4. ¡Ponte a prueba!
               </p>
               <p className="text-xs text-slate-300 mt-1">
-                Selecciona cuál de las tres pruebas deseas realizar:
+                Selecciona cuál de las seis pruebas deseas realizar:
               </p>
             </div>
 
-            {/* Opciones: Ponte a prueba 1, 2 y 3 */}
-            <div className="space-y-3">
-              {/* Ponte a prueba 1 */}
-              <button
-                onClick={() => handleHwUd4TestSelect(1)}
-                className="w-full p-4 rounded-2xl bg-white/10 hover:bg-[#c8f53c] text-white hover:text-[#001779] border border-white/10 hover:border-transparent transition-all duration-200 flex items-center justify-between group"
-              >
-                <div className="flex items-center gap-3.5 text-left">
-                  <div className="p-3 rounded-xl bg-blue-500/20 group-hover:bg-[#001779]/20 text-[#c8f53c] group-hover:text-[#001779] transition-colors">
-                    <Brain className="w-5 h-5" />
+            <div className="space-y-2.5 overflow-y-auto max-h-[55vh] pr-1.5">
+              {([1, 2, 3, 4, 5, 6] as const).map((testNum) => (
+                <button
+                  key={testNum}
+                  onClick={() => handleHwUd4TestSelect(testNum)}
+                  className="w-full p-3.5 rounded-2xl bg-white/10 hover:bg-[#c8f53c] text-white hover:text-[#001779] border border-white/10 hover:border-transparent transition-all duration-200 flex items-center justify-between group"
+                >
+                  <div className="flex items-center gap-3.5 text-left">
+                    <div className="p-2.5 rounded-xl bg-blue-500/20 group-hover:bg-[#001779]/20 text-[#c8f53c] group-hover:text-[#001779] transition-colors">
+                      <Brain className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-sm sm:text-base">Ponte a prueba {testNum}</h4>
+                      <p className="text-xs opacity-80">10 preguntas</p>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="font-bold text-sm sm:text-base">Ponte a prueba 1</h4>
-                    <p className="text-xs opacity-80">10 preguntas · Redundancia, SAN/NAS, mantenimiento y seguridad</p>
-                  </div>
-                </div>
-                <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-              </button>
-
-              {/* Ponte a prueba 2 */}
-              <button
-                onClick={() => handleHwUd4TestSelect(2)}
-                className="w-full p-4 rounded-2xl bg-white/10 hover:bg-[#c8f53c] text-white hover:text-[#001779] border border-white/10 hover:border-transparent transition-all duration-200 flex items-center justify-between group"
-              >
-                <div className="flex items-center gap-3.5 text-left">
-                  <div className="p-3 rounded-xl bg-cyan-500/20 group-hover:bg-[#001779]/20 text-[#c8f53c] group-hover:text-[#001779] transition-colors">
-                    <Brain className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-sm sm:text-base">Ponte a prueba 2</h4>
-                    <p className="text-xs opacity-80">10 preguntas · CPD, climatización, RAID, cableado y predictivo</p>
-                  </div>
-                </div>
-                <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-              </button>
-
-              {/* Ponte a prueba 3 */}
-              <button
-                onClick={() => handleHwUd4TestSelect(3)}
-                className="w-full p-4 rounded-2xl bg-white/10 hover:bg-[#c8f53c] text-white hover:text-[#001779] border border-white/10 hover:border-transparent transition-all duration-200 flex items-center justify-between group"
-              >
-                <div className="flex items-center gap-3.5 text-left">
-                  <div className="p-3 rounded-xl bg-purple-500/20 group-hover:bg-[#001779]/20 text-[#c8f53c] group-hover:text-[#001779] transition-colors">
-                    <Brain className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-sm sm:text-base">Ponte a prueba 3</h4>
-                    <p className="text-xs opacity-80">10 preguntas · Arquitecturas, inventario, OCS, GLPI y alta disponibilidad</p>
-                  </div>
-                </div>
-                <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-              </button>
+                  <ChevronRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                </button>
+              ))}
             </div>
           </div>
         </div>
